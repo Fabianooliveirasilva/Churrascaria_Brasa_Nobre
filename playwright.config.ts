@@ -20,6 +20,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
     timeout: 180_000,
+    env: { ENABLE_DESIGN_PAGE: "1" },
   },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },

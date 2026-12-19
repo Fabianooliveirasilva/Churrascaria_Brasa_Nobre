@@ -1,1 +1,61 @@
 @import "tailwindcss";
+
+/* Direção A — "Salão à noite": carvão quente, cobre e brasa. */
+@theme {
+  --color-charcoal-950: #17110e;
+  --color-charcoal-900: #231a15;
+  --color-charcoal-800: #2e221c;
+  --color-charcoal-700: #3a2b22;
+  --color-copper-300: #e3b18a;
+  --color-copper-400: #d29262;
+  --color-copper-500: #b7784a;
+  --color-copper-600: #8f5a36;
+  --color-ember-500: #e2601f;
+  --color-ember-600: #c74f14;
+  --color-cream-50: #fbf6ee;
+  --color-cream-100: #f4e9da;
+  --color-cream-300: #c4b3a0;
+  --radius-sm: 4px;
+}
+
+@theme inline {
+  --font-display: var(--font-bodoni), "Bodoni 72", Didot, serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--color-charcoal-950);
+    color: var(--color-cream-100);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ember-500);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
