@@ -23,3 +23,7 @@ export const ROOM_IMAGES: SiteImage[] = [
   { src: "/images/salao-12.jpeg", alt: "Canto reservado com sofás e cortina metálica", width: 1561, height: 1080 },
   { src: "/images/salao-13.jpeg", alt: "Salão com adega de vinhos e sofás de couro", width: 1000, height: 666 },
 ];
+
+export function findImage(src: string): SiteImage | undefined {
+  return [...FOOD_IMAGES, ...ROOM_IMAGES].find((image) => image.src === src);
+}
