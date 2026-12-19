@@ -30,6 +30,7 @@ test.each([
   ["copper-400", "charcoal-950", 4.5],
   ["copper-400", "charcoal-900", 4.5],
   ["charcoal-950", "ember-500", 4.5],
+  ["charcoal-950", "ember-600", 4.5],
 ])("contraste %s sobre %s é pelo menos %d:1", (text, background, minimum) => {
   expect(ratio(text, background)).toBeGreaterThanOrEqual(minimum);
 });

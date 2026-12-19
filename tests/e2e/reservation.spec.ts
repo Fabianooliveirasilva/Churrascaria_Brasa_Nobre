@@ -1,0 +1,59 @@
+import { existsSync } from "node:fs";
+import { expect, test } from "@playwright/test";
+import { Client } from "pg";
+import { expectNoSeriousViolations } from "./axe";
+
+if (existsSync(".env")) process.loadEnvFile(".env");
+
+// Data futura que não cai na segunda (fechado no seed).
+function openDate() {
+  const day = new Date(Date.now() + 5 * 86_400_000);
+  if (day.getUTCDay() === 1) day.setUTCDate(day.getUTCDate() + 1);
+  return day.toISOString().slice(0, 10);
+}
+
+test.beforeEach(async ({ page }) => {
+  // Um IP por teste para não esbarrar no limite de envios.
+  const octet = () => Math.floor(Math.random() * 250) + 1;
+  await page.setExtraHTTPHeaders({ "x-forwarded-for": `10.${octet()}.${octet()}.${octet()}` });
+});
+
+test.afterAll(async () => {
+  const db = new Client({ connectionString: process.env.DATABASE_URL });
+  await db.connect();
+  await db.query(`DELETE FROM "Reservation" WHERE name LIKE 'E2E %'`);
+  await db.end();
+});
+
+test("faz uma solicitação de reserva", async ({ page }) => {
+  await page.goto("/reservas");
+  await page.getByLabel("Data").fill(openDate());
+  await page.getByRole("radio", { name: /19:00/ }).check();
+  await page.getByLabel("Pessoas").fill("2");
+  await page.getByRole("radio", { name: "Rodízio" }).check();
+  await page.getByLabel("Qual rodízio?").selectOption({ label: "Rodízio Tradicional" });
+  await page.getByLabel("Nome").fill("E2E Ana");
+  await page.getByLabel("Telefone").fill("(11) 98765-4321");
+  await page.getByRole("button", { name: "Solicitar reserva" }).click();
+  await expect(page.getByRole("heading", { name: "Solicitação recebida — aguarde a confirmação" })).toBeVisible();
+  await expect(page.getByText(/Código [A-Z2-9]{6}/)).toBeVisible();
+});
+
+test("mostra os erros por campo, mantém o digitado e foca o primeiro", async ({ page }) => {
+  await page.goto("/reservas");
+  await page.getByLabel("Data").fill(openDate());
+  await page.getByRole("radio", { name: /19:00/ }).check();
+  await page.getByLabel("Nome").fill("E2E Bia");
+  await page.getByLabel("Telefone").fill("123");
+  await page.getByRole("button", { name: "Solicitar reserva" }).click();
+  await expect(page.getByText("Informe o telefone com DDD.")).toBeVisible();
+  await expect(page.getByLabel("Telefone")).toBeFocused();
+  await expect(page.getByLabel("Nome")).toHaveValue("E2E Bia");
+  await expectNoSeriousViolations(page);
+});
+
+test("grupo grande é orientado a ligar", async ({ page }) => {
+  await page.goto("/reservas");
+  await page.getByLabel("Pessoas").fill("20");
+  await expect(page.getByText(/Para grupos com mais de 12 pessoas, ligue/)).toBeVisible();
+});
