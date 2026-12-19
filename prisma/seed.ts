@@ -168,6 +168,14 @@ async function main() {
     await prisma.deliveryArea.upsert({ where: { name: area.name }, update: {}, create: area });
   }
 
+  const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+  if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+    const { ensureAdmin } = await import("./seed-admin");
+    await ensureAdmin(prisma, ADMIN_EMAIL, ADMIN_PASSWORD);
+  } else {
+    console.warn("ADMIN_EMAIL/ADMIN_PASSWORD ausentes: admin não criado.");
+  }
+
   await prisma.$disconnect();
 }
 
