@@ -39,6 +39,9 @@ export async function Footer() {
       <Container className="border-t border-charcoal-700 py-4 text-sm text-cream-300">
         {settings.isDemo ? <p>Demonstração: nome, endereço, telefone, preços e horários são fictícios.</p> : null}
         <p>Imagens ilustrativas.</p>
+        <Link href="/creditos" className="inline-flex min-h-11 items-center underline">
+          Créditos das imagens
+        </Link>
       </Container>
     </footer>
   );

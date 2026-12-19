@@ -58,3 +58,11 @@ for (const path of ["/", "/rodizio", "/cardapio", "/reservas"]) {
     }
   });
 }
+
+test("créditos das fotos ficam acessíveis pelo rodapé", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("contentinfo").getByRole("link", { name: "Créditos das imagens" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Créditos das imagens" })).toBeVisible();
+  await expect(page.getByRole("listitem").filter({ hasText: "Farofa" })).toContainText("CC");
+  await expectNoSeriousViolations(page);
+});

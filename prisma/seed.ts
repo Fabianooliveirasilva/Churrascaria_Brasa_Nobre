@@ -95,18 +95,18 @@ async function main() {
       items: [
         { slug: "picanha", name: "Picanha", description: "Fatiada, com capa de gordura tostada e sal grosso.", pricingUnit: "WEIGHT_KG", priceCents: 18990, portionGrams: 400, serves: "serve 2", imagePath: "/images/picanha-fatiada.jpeg" },
         { slug: "contrafile", name: "Contrafilé", description: "Peça alta grelhada em fogo forte.", pricingUnit: "WEIGHT_KG", priceCents: 14990, portionGrams: 400, serves: "serve 2", imagePath: "/images/picanha-na-chama.jpeg" },
-        { slug: "costela", name: "Costela no fogo de chão", description: "Assada lentamente por horas.", pricingUnit: "PORTION", priceCents: 8900, serves: "serve 2" },
-        { slug: "linguica-artesanal", name: "Linguiça artesanal", description: "Pernil suíno e ervas, grelhada na hora.", pricingUnit: "PORTION", priceCents: 4200 },
-        { slug: "frango-na-brasa", name: "Sobrecoxa na brasa", description: "Marinada em limão e alho.", pricingUnit: "PORTION", priceCents: 4600 },
+        { slug: "costela", name: "Costela no fogo de chão", description: "Assada lentamente por horas.", pricingUnit: "PORTION", priceCents: 8900, serves: "serve 2", imagePath: "/images/pratos/costela.jpeg" },
+        { slug: "linguica-artesanal", name: "Linguiça artesanal", description: "Pernil suíno e ervas, grelhada na hora.", pricingUnit: "PORTION", priceCents: 4200, imagePath: "/images/pratos/linguica-artesanal.jpeg" },
+        { slug: "frango-na-brasa", name: "Sobrecoxa na brasa", description: "Marinada em limão e alho.", pricingUnit: "PORTION", priceCents: 4600, imagePath: "/images/pratos/frango-na-brasa.jpeg" },
       ],
     },
     {
       slug: "acompanhamentos",
       name: "Acompanhamentos",
       items: [
-        { slug: "farofa-da-casa", name: "Farofa da casa", description: "Crocante, com bacon e cebola.", pricingUnit: "PORTION", priceCents: 1800 },
+        { slug: "farofa-da-casa", name: "Farofa da casa", description: "Crocante, com bacon e cebola.", pricingUnit: "PORTION", priceCents: 1800, imagePath: "/images/pratos/farofa-da-casa.jpeg" },
         { slug: "arroz-biro-biro", name: "Arroz biro-biro", description: "Com ovos, bacon e batata palha.", pricingUnit: "PORTION", priceCents: 2600 },
-        { slug: "mandioca-frita", name: "Mandioca frita", description: "Sequinha por fora, macia por dentro.", pricingUnit: "PORTION", priceCents: 2400 },
+        { slug: "mandioca-frita", name: "Mandioca frita", description: "Sequinha por fora, macia por dentro.", pricingUnit: "PORTION", priceCents: 2400, imagePath: "/images/pratos/mandioca-frita.jpeg" },
       ],
     },
     {
@@ -114,7 +114,7 @@ async function main() {
       name: "Entradas",
       items: [
         { slug: "pao-de-alho", name: "Pão de alho", description: "Na brasa, 4 unidades.", pricingUnit: "PORTION", priceCents: 2200 },
-        { slug: "queijo-coalho", name: "Queijo coalho", description: "Grelhado, com melaço de cana.", pricingUnit: "PORTION", priceCents: 2800 },
+        { slug: "queijo-coalho", name: "Queijo coalho", description: "Grelhado, com melaço de cana.", pricingUnit: "PORTION", priceCents: 2800, imagePath: "/images/pratos/queijo-coalho.jpeg" },
       ],
     },
     {
@@ -129,7 +129,7 @@ async function main() {
       slug: "sobremesas",
       name: "Sobremesas",
       items: [
-        { slug: "pudim", name: "Pudim de leite", description: "Fatia com calda de caramelo.", pricingUnit: "UNIT", priceCents: 1600 },
+        { slug: "pudim", name: "Pudim de leite", description: "Fatia com calda de caramelo.", pricingUnit: "UNIT", priceCents: 1600, imagePath: "/images/pratos/pudim.jpeg" },
         { slug: "abacaxi-na-brasa", name: "Abacaxi na brasa", description: "Com canela e açúcar.", pricingUnit: "PORTION", priceCents: 1900 },
       ],
     },
@@ -137,9 +137,9 @@ async function main() {
       slug: "bebidas",
       name: "Bebidas",
       items: [
-        { slug: "refrigerante", name: "Refrigerante", description: "Lata 350 ml.", pricingUnit: "UNIT", priceCents: 900 },
+        { slug: "refrigerante", name: "Refrigerante", description: "Lata 350 ml.", pricingUnit: "UNIT", priceCents: 900, imagePath: "/images/pratos/refrigerante.jpeg" },
         { slug: "suco-natural", name: "Suco natural", description: "Copo 400 ml.", pricingUnit: "UNIT", priceCents: 1400 },
-        { slug: "agua", name: "Água mineral", description: "500 ml, com ou sem gás.", pricingUnit: "UNIT", priceCents: 600 },
+        { slug: "agua", name: "Água mineral", description: "500 ml, com ou sem gás.", pricingUnit: "UNIT", priceCents: 600, imagePath: "/images/pratos/agua.jpeg" },
       ],
     },
   ];
