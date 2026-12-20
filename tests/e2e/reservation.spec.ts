@@ -47,3 +47,13 @@ test("grupo grande é orientado a ligar", async ({ page }) => {
   await page.getByLabel("Pessoas").fill("20");
   await expect(page.getByText(/Para grupos com mais de 12 pessoas, ligue/)).toBeVisible();
 });
+
+test("o que é digitado em conexão lenta não se perde", async ({ page }) => {
+  await page.route("**/_next/static/**/*.js", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
+  await page.goto("/reservas", { waitUntil: "commit" });
+  await page.getByLabel("Pessoas").fill("20");
+  await expect(page.getByText(/Para grupos com mais de 12 pessoas, ligue/)).toBeVisible();
+});
