@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
+import { shouldUseSecureCookie } from "@/lib/cookie-security";
 import { prisma } from "./db";
 
 export const auth = betterAuth({
@@ -12,10 +13,11 @@ export const auth = betterAuth({
     },
   },
   advanced: {
+    shouldUseSecureCookies: false,
     defaultCookieAttributes: {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
+      secure: shouldUseSecureCookie(process.env.NODE_ENV, process.env.BETTER_AUTH_URL),
     },
   },
   plugins: [nextCookies()],

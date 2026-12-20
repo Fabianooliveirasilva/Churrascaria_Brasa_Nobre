@@ -1,9 +1,6 @@
-import { existsSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { Client } from "pg";
 import { expectNoSeriousViolations } from "./axe";
-
-if (existsSync(".env")) process.loadEnvFile(".env");
+import { sql, uniqueIp } from "./helpers";
 
 // Data futura que não cai na segunda (fechado no seed).
 function openDate() {
@@ -12,17 +9,10 @@ function openDate() {
   return day.toISOString().slice(0, 10);
 }
 
-test.beforeEach(async ({ page }) => {
-  // Um IP por teste para não esbarrar no limite de envios.
-  const octet = () => Math.floor(Math.random() * 250) + 1;
-  await page.setExtraHTTPHeaders({ "x-forwarded-for": `10.${octet()}.${octet()}.${octet()}` });
-});
+test.beforeEach(({ page }) => uniqueIp(page));
 
 test.afterAll(async () => {
-  const db = new Client({ connectionString: process.env.DATABASE_URL });
-  await db.connect();
-  await db.query(`DELETE FROM "Reservation" WHERE name LIKE 'E2E %'`);
-  await db.end();
+  await sql(`DELETE FROM "Reservation" WHERE name LIKE 'E2E %'`);
 });
 
 test("faz uma solicitação de reserva", async ({ page }) => {
