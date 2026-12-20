@@ -38,7 +38,6 @@
     "**/*.mts"
   ],
   "exclude": [
-    "node_modules",
-    "_prototipo_antigo"
+    "node_modules"
   ]
 }

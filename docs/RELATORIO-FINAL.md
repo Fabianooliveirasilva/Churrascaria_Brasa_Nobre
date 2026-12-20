@@ -49,7 +49,7 @@ já concluído; os botões de ligar/desligar serviços podem estar desatualizado
 
 ## Não feito
 
-- Publicação (Vercel + Neon) e execução do CI no GitHub (o repositório não tem remoto).
+- Publicação (Vercel + Neon).
 - Pagamento real, notificações, feriados, turnos após a meia-noite, mais de um usuário.
 - Fotos próprias da casa: as atuais são ilustrativas; arroz biro-biro, pão de alho, vinagrete, salada, abacaxi e suco
   estão sem foto. Confirmar a licença das fotos originais antes de uso comercial.
