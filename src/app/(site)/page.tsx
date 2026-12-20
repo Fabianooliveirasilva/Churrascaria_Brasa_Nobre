@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { RestaurantJsonLd } from "@/components/site/RestaurantJsonLd";
 import {
   About,
   Differentials,
@@ -13,6 +15,11 @@ import {
 } from "@/server/services/catalog";
 import { getOpeningHours, getSettings } from "@/server/services/settings";
 
+export const metadata: Metadata = {
+  description:
+    "Churrascaria com rodízio e à la carte: picanha no espeto, reservas online e pedidos para retirada ou entrega.",
+};
+
 export default async function HomePage() {
   const [settings, shifts, menu, plans] = await Promise.all([
     getSettings(),
@@ -26,6 +33,7 @@ export default async function HomePage() {
   );
   return (
     <>
+      <RestaurantJsonLd settings={settings} shifts={shifts} />
       <Hero />
       <About name={settings.name} />
       <Modalities

@@ -100,8 +100,12 @@ test("marca, carrinho e menu cabem numa linha no celular", async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
     const banner = page.getByRole("banner");
-    const brand = await banner.getByRole("link", { name: "Brasa Nobre" }).boundingBox();
-    const menu = await banner.getByRole("button", { name: "Menu" }).boundingBox();
+    const brand = await banner
+      .getByRole("link", { name: "Brasa Nobre" })
+      .boundingBox();
+    const menu = await banner
+      .getByRole("button", { name: "Menu" })
+      .boundingBox();
     expect(Math.abs(brand!.y - menu!.y), `largura ${width}`).toBeLessThan(12);
   }
 });
