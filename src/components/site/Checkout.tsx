@@ -1,5 +1,6 @@
 "use client";
 
+import { orOffline } from "@/lib/offline";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition, type FormEvent } from "react";
 import { Button, LinkButton } from "@/components/ui/Button";
@@ -17,6 +18,7 @@ export function Checkout({ status }: { status: Status }) {
   const cart = useCart();
   const router = useRouter();
   const [preview, setPreview] = useState<Preview | null>(null);
+  const [failure, setFailure] = useState<"offline" | "rejected" | null>(null);
   const [version, setVersion] = useState(0);
   const [type, setType] = useState<"PICKUP" | "DELIVERY" | null>(null);
   const [areaId, setAreaId] = useState("");
@@ -28,9 +30,14 @@ export function Checkout({ status }: { status: Status }) {
   useEffect(() => {
     if (!cart.ready) return;
     let current = true;
-    previewCartAction(cart.items).then((next) => {
-      if (current) setPreview(next);
-    });
+    previewCartAction(cart.items).then(
+      (next) => {
+        if (!current) return;
+        setPreview(next);
+        setFailure(next ? null : "rejected");
+      },
+      () => current && setFailure("offline"),
+    );
     return () => {
       current = false;
     };
@@ -43,6 +50,32 @@ export function Checkout({ status }: { status: Status }) {
       <div className="grid justify-items-start gap-4">
         <p>Seu carrinho está vazio.</p>
         <LinkButton href="/cardapio">Ver cardápio</LinkButton>
+      </div>
+    );
+  }
+  if (failure === "rejected") {
+    return (
+      <div role="alert" className="grid justify-items-start gap-4">
+        <p>
+          Este carrinho não pode ser enviado pelo site. Para pedidos muito
+          grandes, ligue para a casa.
+        </p>
+        <Button onClick={cart.clear}>Esvaziar carrinho</Button>
+      </div>
+    );
+  }
+  if (!preview && failure === "offline") {
+    return (
+      <div role="alert" className="grid justify-items-start gap-4">
+        <p>Não foi possível carregar o carrinho. Confira a internet.</p>
+        <Button
+          onClick={() => {
+            setFailure(null);
+            setVersion((v) => v + 1);
+          }}
+        >
+          Tentar de novo
+        </Button>
       </div>
     );
   }
@@ -67,22 +100,24 @@ export function Checkout({ status }: { status: Status }) {
     setError(undefined);
     setErrors({});
     start(async () => {
-      const result = await createOrderAction({
-        type,
-        items: cart.items,
-        name: get("name"),
-        phone: get("phone"),
-        paymentMethod: data.get("paymentMethod") ?? undefined,
-        notes: get("notes"),
-        pickupTime: get("pickupTime"),
-        deliveryAreaId: get("deliveryAreaId"),
-        address: {
-          street: get("street"),
-          number: get("number"),
-          complement: get("complement"),
-          reference: get("reference"),
-        },
-      });
+      const result = await orOffline(
+        createOrderAction({
+          type,
+          items: cart.items,
+          name: get("name"),
+          phone: get("phone"),
+          paymentMethod: data.get("paymentMethod") ?? undefined,
+          notes: get("notes"),
+          pickupTime: get("pickupTime"),
+          deliveryAreaId: get("deliveryAreaId"),
+          address: {
+            street: get("street"),
+            number: get("number"),
+            complement: get("complement"),
+            reference: get("reference"),
+          },
+        }),
+      );
       if (result.ok && result.token) {
         setSent(true);
         cart.clear();

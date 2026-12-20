@@ -1,5 +1,6 @@
 "use client";
 
+import { orOffline } from "@/lib/offline";
 import { useRouter } from "next/navigation";
 import { Hydrated } from "@/components/ui/Hydrated";
 import { useState, useTransition } from "react";
@@ -20,7 +21,7 @@ function useAction() {
   const [error, setError] = useState<string>();
   const run = (action: () => Promise<ActionResult>) =>
     start(async () => {
-      const result = await action();
+      const result = await orOffline(action());
       setError(result.ok ? undefined : result.error);
     });
   return { pending, error, run };
@@ -139,7 +140,7 @@ export function LoginForm() {
         const data = Object.fromEntries(new FormData(event.currentTarget));
         setError(undefined);
         start(async () => {
-          const result = await loginAction(data);
+          const result = await orOffline(loginAction(data));
           if (result.ok) router.replace("/admin");
           else setError(result.error);
         });

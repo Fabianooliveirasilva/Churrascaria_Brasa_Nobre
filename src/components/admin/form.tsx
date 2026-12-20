@@ -1,5 +1,6 @@
 "use client";
 
+import { orOffline } from "@/lib/offline";
 import { Hydrated } from "@/components/ui/Hydrated";
 import {
   createContext,
@@ -41,7 +42,7 @@ export function AdminForm({
     const value = toValue(new FormData(form));
     setResult(null);
     start(async () => {
-      const next = await action(value);
+      const next = await orOffline(action(value));
       setResult(next);
       if (next.ok && resetOnSuccess) form.reset();
     });

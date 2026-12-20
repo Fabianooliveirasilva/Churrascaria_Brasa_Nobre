@@ -50,7 +50,9 @@ export default async function AdminLayout({
       </header>
       <main>
         {/* Nomes e observações digitados por clientes podem não ter espaços. */}
-        <Container className="max-w-4xl py-10 wrap-anywhere">{children}</Container>
+        <Container className="max-w-4xl py-10 wrap-anywhere">
+          {children}
+        </Container>
       </main>
     </>
   );

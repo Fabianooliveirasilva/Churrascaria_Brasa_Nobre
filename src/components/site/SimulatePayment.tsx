@@ -1,5 +1,6 @@
 "use client";
 
+import { orOffline } from "@/lib/offline";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/Button";
 import { simulatePaymentAction } from "@/server/actions/orders";
@@ -16,7 +17,7 @@ export function SimulatePayment({ token }: { token: string }) {
         disabled={pending}
         onClick={() =>
           start(async () => {
-            const result = await simulatePaymentAction(token);
+            const result = await orOffline(simulatePaymentAction(token));
             setError(result.error);
             router.refresh();
           })

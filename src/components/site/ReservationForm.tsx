@@ -1,5 +1,6 @@
 "use client";
 
+import { orOffline } from "@/lib/offline";
 import { Hydrated } from "@/components/ui/Hydrated";
 import {
   useEffect,
@@ -62,6 +63,8 @@ export function ReservationForm({
     date: string;
     list: { time: string; remaining: number }[];
   } | null>(null);
+  const [slotsFailed, setSlotsFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<ReservationState | null>(null);
   const [sending, startSending] = useTransition();
   const form = useRef<HTMLFormElement>(null);
@@ -75,13 +78,18 @@ export function ReservationForm({
   useEffect(() => {
     if (!values.date) return;
     let current = true;
-    getSlotsAction(values.date).then((list) => {
-      if (current) setSlots({ date: values.date, list });
-    });
+    getSlotsAction(values.date).then(
+      (list) => {
+        if (!current) return;
+        setSlots({ date: values.date, list });
+        setSlotsFailed(false);
+      },
+      () => current && setSlotsFailed(true),
+    );
     return () => {
       current = false;
     };
-  }, [values.date, state]);
+  }, [values.date, state, attempt]);
 
   useEffect(() => {
     if (!state || state.ok || !state.fieldErrors) return;
@@ -94,7 +102,7 @@ export function ReservationForm({
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     startSending(async () =>
-      setState(await createReservationAction(null, data)),
+      setState(await orOffline(createReservationAction(null, data))),
     );
   }
 
@@ -175,8 +183,22 @@ export function ReservationForm({
               Escolha a data para ver os horários.
             </p>
           ) : null}
-          {values.date && !loaded ? (
+          {values.date && !loaded && !slotsFailed ? (
             <p className="text-cream-300">Carregando horários…</p>
+          ) : null}
+          {values.date && !loaded && slotsFailed ? (
+            <div role="alert" className="flex flex-wrap items-center gap-3">
+              <p>Não foi possível carregar os horários.</p>
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setSlotsFailed(false);
+                  setAttempt((n) => n + 1);
+                }}
+              >
+                Tentar de novo
+              </Button>
+            </div>
           ) : null}
           {values.date && loaded?.length === 0 ? (
             <p className="text-cream-300">

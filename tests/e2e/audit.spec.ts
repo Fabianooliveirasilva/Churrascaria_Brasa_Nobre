@@ -4,8 +4,26 @@ import { login, sql, uniqueIp } from "./helpers";
 
 const WIDTHS = [360, 390, 768, 1024, 1440, 2560];
 const TOKEN = "E2E".padEnd(32, "a");
-const PUBLIC = ["/", "/rodizio", "/cardapio", "/reservas", "/pedido", "/creditos", `/pedido/${TOKEN}`, "/nao-existe"];
-const ADMIN = ["", "/reservas", "/pedidos?tipo=DELIVERY", "/cardapio", "/rodizio", "/horarios", "/entrega", "/configuracoes"];
+const PUBLIC = [
+  "/",
+  "/rodizio",
+  "/cardapio",
+  "/reservas",
+  "/pedido",
+  "/creditos",
+  `/pedido/${TOKEN}`,
+  "/nao-existe",
+];
+const ADMIN = [
+  "",
+  "/reservas",
+  "/pedidos?tipo=DELIVERY",
+  "/cardapio",
+  "/rodizio",
+  "/horarios",
+  "/entrega",
+  "/configuracoes",
+];
 
 const cleanup = async () => {
   await sql(`DELETE FROM "Order" WHERE name LIKE 'E2E %'`);
@@ -35,12 +53,16 @@ test.beforeEach(({ page }) => uniqueIp(page));
 async function expectNoOverflow(page: Page, path: string) {
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 900 });
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    );
     expect(overflow, `${path} em ${width}px`).toBeLessThanOrEqual(0);
   }
 }
 
-test("páginas públicas: sem violações graves e sem rolagem lateral", async ({ page }) => {
+test("páginas públicas: sem violações graves e sem rolagem lateral", async ({
+  page,
+}) => {
   test.setTimeout(120_000);
   for (const path of PUBLIC) {
     await page.setViewportSize({ width: 390, height: 900 });
@@ -51,13 +73,17 @@ test("páginas públicas: sem violações graves e sem rolagem lateral", async (
   }
 });
 
-test("painel: sem violações graves e sem rolagem lateral, com formulários abertos", async ({ page }) => {
+test("painel: sem violações graves e sem rolagem lateral, com formulários abertos", async ({
+  page,
+}) => {
   test.setTimeout(180_000);
   await login(page);
   for (const path of ADMIN) {
     await page.goto(`/admin${path}`);
     await page.waitForLoadState("networkidle");
-    await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
+    await page.evaluate(() =>
+      document.querySelectorAll("details").forEach((d) => (d.open = true)),
+    );
     await expectNoSeriousViolations(page);
     await expectNoOverflow(page, `/admin${path}`);
   }
