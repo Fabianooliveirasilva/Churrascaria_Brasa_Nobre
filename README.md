@@ -88,3 +88,4 @@ O projeto foi pensado para Vercel + Neon. Antes de publicar:
 
 Documentos: [design](docs/superpowers/specs/2026-12-19-brasa-nobre-design.md),
 [plano](docs/superpowers/plans/2026-12-19-brasa-nobre.md) e [relatório final](docs/RELATORIO-FINAL.md).
+# Churrascaria_Brasa_Nobre
