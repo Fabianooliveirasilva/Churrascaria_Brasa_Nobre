@@ -1,4 +1,3 @@
-import { randomInt } from "node:crypto";
 import type { Prisma } from "@/generated/prisma/client";
 import { DomainError } from "@/domain/errors";
 import {
@@ -8,14 +7,13 @@ import {
   type ReservationRules,
 } from "@/domain/reservations";
 import { weekdayOf } from "@/domain/time";
+import { newCode } from "@/lib/codes";
 import { getNow } from "@/lib/now";
 import type { ReservationInput } from "@/schemas/reservation";
 import { prisma } from "../db";
 import { getOpeningHours, getSettings } from "./settings";
 
 const ACTIVE = ["PENDING", "CONFIRMED"] as const;
-const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const newCode = () => Array.from({ length: 6 }, () => ALPHABET[randomInt(ALPHABET.length)]).join("");
 const dbDate = (date: string) => new Date(`${date}T00:00:00Z`);
 
 async function loadContext() {

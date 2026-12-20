@@ -16,6 +16,7 @@ import {
 } from "@/schemas/admin";
 import { assertAdmin } from "../require-admin";
 import * as admin from "../services/admin";
+import { updateOrderStatus } from "../services/orders";
 import type { ActionResult } from "./result";
 
 /** Sessão → validação → service. Toda action exportada passa por aqui. */
@@ -79,5 +80,16 @@ export async function changeReservationStatus(id: string, status: unknown) {
 export async function setServiceEnabled(service: unknown, enabled: unknown) {
   return run(z.object({ service: z.enum(["pickup", "delivery"]), enabled: z.boolean() }), { service, enabled }, (data) =>
     admin.setService(data.service, data.enabled),
+  );
+}
+
+export async function changeOrderStatus(id: string, status: unknown) {
+  return run(
+    z.object({
+      id: z.string(),
+      status: z.enum(["RECEIVED", "CONFIRMED", "PREPARING", "READY", "OUT_FOR_DELIVERY", "COMPLETED", "CANCELLED"]),
+    }),
+    { id, status },
+    (data) => updateOrderStatus(data.id, data.status),
   );
 }

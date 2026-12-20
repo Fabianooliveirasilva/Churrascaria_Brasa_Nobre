@@ -8,6 +8,7 @@ vi.mock("next/headers", () => ({
 vi.mock("next/cache", () => ({ revalidatePath: () => {} }));
 
 import {
+  changeOrderStatus,
   changeReservationStatus,
   saveCategory,
   saveDeliveryArea,
@@ -120,6 +121,7 @@ test("toda action administrativa recusa chamada sem sessão e nada é gravado", 
     () => saveSettings(settings),
     () => changeReservationStatus(reservation.id, "CANCELLED"),
     () => setServiceEnabled("delivery", false),
+    () => changeOrderStatus("qualquer", "CONFIRMED"),
   ];
   for (const call of calls) expect(await call()).toEqual({ ok: false, error: "Acesso não autorizado." });
   expect(await snapshot()).toBe(before);
