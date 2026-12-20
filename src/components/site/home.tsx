@@ -13,12 +13,21 @@ export function Hero() {
   return (
     <section className="relative isolate flex flex-col justify-end md:min-h-[38rem]">
       <div className="relative h-72 md:absolute md:inset-0 md:-z-10 md:h-auto">
-        <Image src={image.src} alt={image.alt} fill preload sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-linear-to-t from-charcoal-950 to-transparent md:bg-linear-to-r md:from-charcoal-950/95 md:from-0% md:via-charcoal-950/70 md:via-35% md:to-transparent md:to-70%" />
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="from-charcoal-950 md:from-charcoal-950/95 md:via-charcoal-950/70 absolute inset-0 bg-linear-to-t to-transparent md:bg-linear-to-r md:from-0% md:via-35% md:to-transparent md:to-70%" />
       </div>
       <Container className="relative -mt-10 pb-4 md:mt-0 md:py-16">
-        <h1 className="max-w-[11ch] text-5xl sm:text-6xl lg:text-7xl">Picanha no espeto, fogo de verdade</h1>
-        <p className="mt-5 max-w-[46ch] text-lg text-cream-300">
+        <h1 className="max-w-[11ch] text-5xl sm:text-6xl lg:text-7xl">
+          Picanha no espeto, fogo de verdade
+        </h1>
+        <p className="text-cream-300 mt-5 max-w-[46ch] text-lg">
           Rodízio e à la carte no salão, com o sal grosso e o tempo da brasa.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
@@ -35,19 +44,27 @@ export function Hero() {
 export function About({ name }: { name: string }) {
   return (
     <Container className="pt-20">
-      <p className="max-w-[40ch] font-display text-2xl leading-snug sm:text-3xl">
-        Na {name}, o churrasco é o centro da mesa: cortes assados no espeto, servidos quentes, sem pressa.
+      <p className="font-display max-w-[40ch] text-2xl leading-snug sm:text-3xl">
+        Na {name}, o churrasco é o centro da mesa: cortes assados no espeto,
+        servidos quentes, sem pressa.
       </p>
     </Container>
   );
 }
 
-export function Modalities({ rodizioFromCents }: { rodizioFromCents: number | null }) {
+export function Modalities({
+  rodizioFromCents,
+}: {
+  rodizioFromCents: number | null;
+}) {
   const options = [
     {
       title: "Rodízio",
       text: "Os cortes passam à mesa no espeto, à vontade, com buffet e acompanhamentos. Preço por pessoa, somente no salão.",
-      note: rodizioFromCents === null ? "Consulte a casa." : `A partir de ${formatBRL(rodizioFromCents)} por adulto.`,
+      note:
+        rodizioFromCents === null
+          ? "Consulte a casa."
+          : `A partir de ${formatBRL(rodizioFromCents)} por adulto.`,
       href: "/rodizio",
       action: "Conhecer o rodízio",
     },
@@ -65,11 +82,18 @@ export function Modalities({ rodizioFromCents }: { rodizioFromCents: number | nu
         <SectionHeading id="modalidades" title="Duas formas de aproveitar" />
         <div className="grid gap-6 md:grid-cols-2">
           {options.map((option) => (
-            <div key={option.title} className="flex flex-col items-start gap-4 border-t-2 border-copper-400 pt-6">
+            <div
+              key={option.title}
+              className="border-copper-400 flex flex-col items-start gap-4 border-t-2 pt-6"
+            >
               <h3 className="text-3xl">{option.title}</h3>
-              <p className="max-w-[48ch] text-cream-300">{option.text}</p>
+              <p className="text-cream-300 max-w-[48ch]">{option.text}</p>
               <p className="font-semibold">{option.note}</p>
-              <LinkButton href={option.href} variant="secondary" className="mt-auto">
+              <LinkButton
+                href={option.href}
+                variant="secondary"
+                className="mt-auto"
+              >
                 {option.action}
               </LinkButton>
             </div>
@@ -80,7 +104,13 @@ export function Modalities({ rodizioFromCents }: { rodizioFromCents: number | nu
   );
 }
 
-export function FeaturedCuts({ products }: { products: PublicProduct[] }) {
+export function FeaturedCuts({
+  products,
+  ordering,
+}: {
+  products: PublicProduct[];
+  ordering: boolean;
+}) {
   if (products.length === 0) return null;
   return (
     <section aria-labelledby="cortes" className="pt-20">
@@ -88,7 +118,11 @@ export function FeaturedCuts({ products }: { products: PublicProduct[] }) {
         <SectionHeading id="cortes" title="Da brasa para a mesa" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              ordering={ordering}
+            />
           ))}
         </div>
       </Container>
@@ -97,11 +131,22 @@ export function FeaturedCuts({ products }: { products: PublicProduct[] }) {
 }
 
 export function Differentials() {
-  const image = FOOD_IMAGES.find((i) => i.src === "/images/picanha-no-espeto.jpeg")!;
+  const image = FOOD_IMAGES.find(
+    (i) => i.src === "/images/picanha-no-espeto.jpeg",
+  )!;
   const items = [
-    ["Fogo e espeto", "Os cortes assam sobre carvão e chegam à mesa direto da brasa."],
-    ["Rodízio ou à la carte", "Cada modalidade tem o próprio cardápio e preço, sem letras miúdas."],
-    ["Reserva com vagas reais", "O horário só é oferecido quando ainda há lugares, e a casa confirma."],
+    [
+      "Fogo e espeto",
+      "Os cortes assam sobre carvão e chegam à mesa direto da brasa.",
+    ],
+    [
+      "Rodízio ou à la carte",
+      "Cada modalidade tem o próprio cardápio e preço, sem letras miúdas.",
+    ],
+    [
+      "Reserva com vagas reais",
+      "O horário só é oferecido quando ainda há lugares, e a casa confirma.",
+    ],
   ];
   return (
     <section aria-labelledby="diferenciais" className="pt-20">
@@ -119,8 +164,10 @@ export function Differentials() {
           <dl className="grid gap-6">
             {items.map(([title, text]) => (
               <div key={title}>
-                <dt className="font-display text-2xl text-copper-400">{title}</dt>
-                <dd className="max-w-[52ch] text-cream-300">{text}</dd>
+                <dt className="font-display text-copper-400 text-2xl">
+                  {title}
+                </dt>
+                <dd className="text-cream-300 max-w-[52ch]">{text}</dd>
               </div>
             ))}
           </dl>
@@ -173,19 +220,24 @@ export function Visit({
         <div className="grid gap-8 md:grid-cols-3">
           <div>
             <h3 className="text-2xl">Onde</h3>
-            <address className="mt-2 text-cream-300 not-italic">{settings.address}</address>
+            <address className="text-cream-300 mt-2 not-italic">
+              {settings.address}
+            </address>
             {settings.mapUrl ? (
-              <a href={settings.mapUrl} className="inline-flex min-h-11 items-center text-copper-300 underline">
+              <a
+                href={settings.mapUrl}
+                className="text-copper-300 inline-flex min-h-11 items-center underline"
+              >
                 Abrir no mapa
               </a>
             ) : null}
           </div>
           <div>
             <h3 className="text-2xl">Quando</h3>
-            <dl className="mt-2 text-cream-300">
+            <dl className="text-cream-300 mt-2">
               {weeklyHours(shifts).map((row) => (
                 <div key={row.days} className="mb-2">
-                  <dt className="font-semibold text-cream-100">{row.days}</dt>
+                  <dt className="text-cream-100 font-semibold">{row.days}</dt>
                   <dd>{row.hours}</dd>
                 </div>
               ))}
@@ -193,8 +245,10 @@ export function Visit({
           </div>
           <div>
             <h3 className="text-2xl">Contato</h3>
-            <p className="mt-2 text-cream-300">{settings.phone}</p>
-            {settings.instagram ? <p className="text-cream-300">{settings.instagram}</p> : null}
+            <p className="text-cream-300 mt-2">{settings.phone}</p>
+            {settings.instagram ? (
+              <p className="text-cream-300">{settings.instagram}</p>
+            ) : null}
             <LinkButton href="/reservas" className="mt-4">
               Reservar mesa
             </LinkButton>

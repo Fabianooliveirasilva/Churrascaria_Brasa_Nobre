@@ -1,7 +1,15 @@
 import { DomainError } from "./errors";
 import { parseHHmm, toLocalParts } from "./time";
 
-const DAY_NAMES = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+const DAY_NAMES = [
+  "domingo",
+  "segunda",
+  "terça",
+  "quarta",
+  "quinta",
+  "sexta",
+  "sábado",
+];
 
 export type Shift = { weekday: number; opensAt: string; closesAt: string };
 
@@ -47,9 +55,12 @@ export function nextOpening(shifts: Shift[], now: Date): string | null {
   const { weekday, minutes } = toLocalParts(now);
   for (let ahead = 0; ahead <= 7; ahead++) {
     const day = (weekday + ahead) % 7;
-    const next = shiftsOn(shifts, day).find((s) => ahead > 0 || parseHHmm(s.opensAt) > minutes);
+    const next = shiftsOn(shifts, day).find(
+      (s) => ahead > 0 || parseHHmm(s.opensAt) > minutes,
+    );
     if (!next) continue;
-    const label = ahead === 0 ? "hoje" : ahead === 1 ? "amanhã" : DAY_NAMES[day];
+    const label =
+      ahead === 0 ? "hoje" : ahead === 1 ? "amanhã" : DAY_NAMES[day];
     return `${label} às ${next.opensAt}`;
   }
   return null;

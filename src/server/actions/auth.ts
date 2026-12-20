@@ -15,13 +15,16 @@ export async function loginAction(input: unknown): Promise<ActionResult> {
   if (!parsed.success) return { ok: false, error: INVALID };
   try {
     const requestHeaders = await headers();
-    const ip = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip =
+      requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
     await rateLimit(`login:${ip}:${parsed.data.email}`, 5, 900);
     await auth.api.signInEmail({ body: parsed.data, headers: requestHeaders });
     return { ok: true };
   } catch (error) {
-    if (error instanceof DomainError) return { ok: false, error: error.message };
-    if ((error as { status?: string }).status !== "UNAUTHORIZED") logError("login_failed", error);
+    if (error instanceof DomainError)
+      return { ok: false, error: error.message };
+    if ((error as { status?: string }).status !== "UNAUTHORIZED")
+      logError("login_failed", error);
     return { ok: false, error: INVALID };
   }
 }

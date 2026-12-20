@@ -7,7 +7,11 @@ export const RESERVATION_STATUS: Record<ReservationStatus, string> = {
   COMPLETED: "Concluída",
 };
 
-export const MODALITY = { RODIZIO: "Rodízio", A_LA_CARTE: "À la carte", UNDECIDED: "Decide na hora" } as const;
+export const MODALITY = {
+  RODIZIO: "Rodízio",
+  A_LA_CARTE: "À la carte",
+  UNDECIDED: "Decide na hora",
+} as const;
 
 export const ORDER_STATUS = {
   RECEIVED: "Recebido",
@@ -17,4 +21,11 @@ export const ORDER_STATUS = {
   OUT_FOR_DELIVERY: "Saiu para entrega",
   COMPLETED: "Concluído",
   CANCELLED: "Cancelado",
+} as const;
+
+export const PAYMENT_METHOD = {
+  PIX: "Pix (simulado)",
+  CARD_ONLINE: "Cartão online (simulado)",
+  PAY_ON_PICKUP: "Na retirada",
+  PAY_ON_DELIVERY: "Na entrega",
 } as const;

@@ -10,7 +10,13 @@ export default async function HoursAdminPage() {
   return (
     <div className="grid gap-6">
       <h1 className="text-4xl">Horários</h1>
-      <HoursForm shifts={shifts.map(({ weekday, opensAt, closesAt }) => ({ weekday, opensAt, closesAt }))} />
+      <HoursForm
+        shifts={shifts.map(({ weekday, opensAt, closesAt }) => ({
+          weekday,
+          opensAt,
+          closesAt,
+        }))}
+      />
     </div>
   );
 }

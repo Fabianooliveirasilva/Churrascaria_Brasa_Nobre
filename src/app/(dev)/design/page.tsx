@@ -7,13 +7,20 @@ import { Price } from "@/components/ui/Price";
 export const dynamic = "force-dynamic";
 
 export default function DesignPage() {
-  if (process.env.NODE_ENV === "production" && process.env.ENABLE_DESIGN_PAGE !== "1") notFound();
+  if (
+    process.env.NODE_ENV === "production" &&
+    process.env.ENABLE_DESIGN_PAGE !== "1"
+  )
+    notFound();
   return (
     <main>
       <Container className="grid gap-12 py-12">
         <h1 className="text-5xl">Design system</h1>
         <section>
-          <SectionHeading title="Ações" lead="Brasa só na ação principal; cobre nas secundárias." />
+          <SectionHeading
+            title="Ações"
+            lead="Brasa só na ação principal; cobre nas secundárias."
+          />
           <div className="flex flex-wrap gap-3">
             <Button>Reservar mesa</Button>
             <Button variant="secondary">Ver cardápio</Button>
@@ -31,8 +38,16 @@ export default function DesignPage() {
           <Field id="nome" label="Nome">
             <Input id="nome" />
           </Field>
-          <Field id="telefone" label="Telefone" error="Informe o DDD e o número.">
-            <Input id="telefone" aria-invalid aria-describedby="telefone-error" />
+          <Field
+            id="telefone"
+            label="Telefone"
+            error="Informe o DDD e o número."
+          >
+            <Input
+              id="telefone"
+              aria-invalid
+              aria-describedby="telefone-error"
+            />
           </Field>
           <Field id="pessoas" label="Pessoas">
             <Select id="pessoas">

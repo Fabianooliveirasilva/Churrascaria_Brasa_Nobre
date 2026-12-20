@@ -17,7 +17,10 @@ const ACTIVE = ["PENDING", "CONFIRMED"] as const;
 const dbDate = (date: string) => new Date(`${date}T00:00:00Z`);
 
 async function loadContext() {
-  const [settings, shifts] = await Promise.all([getSettings(), getOpeningHours()]);
+  const [settings, shifts] = await Promise.all([
+    getSettings(),
+    getOpeningHours(),
+  ]);
   const rules: ReservationRules = {
     slotMinutes: settings.reservationSlotMinutes,
     lastSlotBeforeCloseMinutes: settings.reservationLastSlotBeforeCloseMinutes,
@@ -30,12 +33,19 @@ async function loadContext() {
 }
 
 /** Horários que ainda aceitam solicitação na data, com as vagas restantes. */
-export async function getAvailableSlots(date: string, now = getNow()): Promise<{ time: string; remaining: number }[]> {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(dbDate(date).getTime())) return [];
+export async function getAvailableSlots(
+  date: string,
+  now = getNow(),
+): Promise<{ time: string; remaining: number }[]> {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(dbDate(date).getTime()))
+    return [];
   const { rules, shifts } = await loadContext();
   const times = generateSlots(shifts, weekdayOf(date), rules).filter((time) => {
     try {
-      validateReservationRequest({ date, time, partySize: 1 }, { now, shifts, rules });
+      validateReservationRequest(
+        { date, time, partySize: 1 },
+        { now, shifts, rules },
+      );
       return true;
     } catch (error) {
       if (error instanceof DomainError) return false;
@@ -56,24 +66,42 @@ export async function getAvailableSlots(date: string, now = getNow()): Promise<{
   }));
 }
 
-async function assertRodizioAvailable(tx: Prisma.TransactionClient, planId: string, date: string, time: string) {
+async function assertRodizioAvailable(
+  tx: Prisma.TransactionClient,
+  planId: string,
+  date: string,
+  time: string,
+) {
   const available = await tx.rodizioPlan.count({
     where: {
       id: planId,
       active: true,
-      availability: { some: { weekday: weekdayOf(date), startsAt: { lte: time }, endsAt: { gt: time } } },
+      availability: {
+        some: {
+          weekday: weekdayOf(date),
+          startsAt: { lte: time },
+          endsAt: { gt: time },
+        },
+      },
     },
   });
   if (!available) {
-    throw new DomainError("RODIZIO_UNAVAILABLE", "Esse rodízio não é servido no dia e horário escolhidos.");
+    throw new DomainError(
+      "RODIZIO_UNAVAILABLE",
+      "Esse rodízio não é servido no dia e horário escolhidos.",
+    );
   }
 }
 
-export async function createReservation(input: ReservationInput, now = getNow()): Promise<{ code: string }> {
+export async function createReservation(
+  input: ReservationInput,
+  now = getNow(),
+): Promise<{ code: string }> {
   const { date, time, partySize } = input;
   const { rules, shifts } = await loadContext();
   validateReservationRequest({ date, time, partySize }, { now, shifts, rules });
-  const rodizioPlanId = input.modality === "RODIZIO" ? input.rodizioPlanId || null : null;
+  const rodizioPlanId =
+    input.modality === "RODIZIO" ? input.rodizioPlanId || null : null;
 
   return prisma.$transaction(async (tx) => {
     // Serializa as reservas do mesmo horário até o fim da transação.
@@ -82,10 +110,20 @@ export async function createReservation(input: ReservationInput, now = getNow())
       where: { date: dbDate(date), time, status: { in: [...ACTIVE] } },
       select: { partySize: true },
     });
-    if (partySize > remainingCapacity(booked.map((r) => r.partySize), rules.capacityPerSlot)) {
-      throw new DomainError("NO_CAPACITY", "Não há mais vagas suficientes nesse horário. Escolha outro.");
+    if (
+      partySize >
+      remainingCapacity(
+        booked.map((r) => r.partySize),
+        rules.capacityPerSlot,
+      )
+    ) {
+      throw new DomainError(
+        "NO_CAPACITY",
+        "Não há mais vagas suficientes nesse horário. Escolha outro.",
+      );
     }
-    if (rodizioPlanId) await assertRodizioAvailable(tx, rodizioPlanId, date, time);
+    if (rodizioPlanId)
+      await assertRodizioAvailable(tx, rodizioPlanId, date, time);
     return tx.reservation.create({
       data: {
         code: newCode(),

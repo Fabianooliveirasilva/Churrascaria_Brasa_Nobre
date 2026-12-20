@@ -9,7 +9,9 @@ async function findAdmin(requestHeaders: Headers) {
 }
 
 /** Para actions: lança DomainError se não houver sessão de admin. */
-export async function assertAdmin(requestHeaders: Headers): Promise<{ userId: string }> {
+export async function assertAdmin(
+  requestHeaders: Headers,
+): Promise<{ userId: string }> {
   const admin = await findAdmin(requestHeaders);
   if (!admin) throw new DomainError("UNAUTHORIZED", "Acesso não autorizado.");
   return admin;

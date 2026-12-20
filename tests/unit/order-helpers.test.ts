@@ -8,10 +8,21 @@ const shifts = [2, 3, 4, 5, 6, 0].flatMap((weekday) => [
 ]);
 
 test("próxima abertura: hoje, amanhã ou o dia da semana", () => {
-  expect(nextOpening(shifts, new Date("2026-12-19T19:00:00Z"))).toBe("hoje às 19:00"); // sáb 16:00
-  expect(nextOpening(shifts, new Date("2026-12-20T02:30:00Z"))).toBe("amanhã às 11:30"); // sáb 23:30
-  expect(nextOpening(shifts, new Date("2026-12-21T12:00:00Z"))).toBe("amanhã às 11:30"); // seg 09:00
-  expect(nextOpening([{ weekday: 3, opensAt: "10:00", closesAt: "12:00" }], new Date("2026-12-19T15:00:00Z"))).toBe("quarta às 10:00");
+  expect(nextOpening(shifts, new Date("2026-12-19T19:00:00Z"))).toBe(
+    "hoje às 19:00",
+  ); // sáb 16:00
+  expect(nextOpening(shifts, new Date("2026-12-20T02:30:00Z"))).toBe(
+    "amanhã às 11:30",
+  ); // sáb 23:30
+  expect(nextOpening(shifts, new Date("2026-12-21T12:00:00Z"))).toBe(
+    "amanhã às 11:30",
+  ); // seg 09:00
+  expect(
+    nextOpening(
+      [{ weekday: 3, opensAt: "10:00", closesAt: "12:00" }],
+      new Date("2026-12-19T15:00:00Z"),
+    ),
+  ).toBe("quarta às 10:00");
   expect(nextOpening([], new Date())).toBeNull();
 });
 

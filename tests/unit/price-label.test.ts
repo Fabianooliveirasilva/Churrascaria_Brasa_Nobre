@@ -11,19 +11,32 @@ test("unidade", () => {
 });
 
 test("porção", () => {
-  const label = priceLabel({ ...base, pricingUnit: "PORTION", priceCents: 2400 });
+  const label = priceLabel({
+    ...base,
+    pricingUnit: "PORTION",
+    priceCents: 2400,
+  });
   expect(clean(label.main)).toBe("R$ 24,00");
   expect(label.detail).toBe("porção");
 });
 
 test("por peso mostra o kg e a porção", () => {
-  const label = priceLabel({ ...base, pricingUnit: "WEIGHT_KG", priceCents: 18990, portionGrams: 400 });
+  const label = priceLabel({
+    ...base,
+    pricingUnit: "WEIGHT_KG",
+    priceCents: 18990,
+    portionGrams: 400,
+  });
   expect(clean(label.main)).toBe("R$ 189,90/kg");
   expect(clean(label.detail)).toBe("porção de 400 g R$ 75,96");
 });
 
 test("por peso sem porção mostra só o kg", () => {
-  const label = priceLabel({ ...base, pricingUnit: "WEIGHT_KG", priceCents: 18990 });
+  const label = priceLabel({
+    ...base,
+    pricingUnit: "WEIGHT_KG",
+    priceCents: 18990,
+  });
   expect(clean(label.main)).toBe("R$ 189,90/kg");
   expect(label.detail).toBeUndefined();
 });

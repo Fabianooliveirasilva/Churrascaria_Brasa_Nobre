@@ -18,7 +18,9 @@ function luminance(hex: string): number {
 }
 
 function ratio(a: string, b: string): number {
-  const [hi, lo] = [luminance(color(a)), luminance(color(b))].sort((x, y) => y - x);
+  const [hi, lo] = [luminance(color(a)), luminance(color(b))].sort(
+    (x, y) => y - x,
+  );
   return (hi! + 0.05) / (lo! + 0.05);
 }
 

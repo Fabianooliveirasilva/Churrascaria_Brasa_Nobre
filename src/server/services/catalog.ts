@@ -31,7 +31,9 @@ export async function getPublicMenu() {
   return categories;
 }
 
-export type PublicProduct = Awaited<ReturnType<typeof getPublicMenu>>[number]["products"][number];
+export type PublicProduct = Awaited<
+  ReturnType<typeof getPublicMenu>
+>[number]["products"][number];
 
 export function getActiveRodizioPlans() {
   return prisma.rodizioPlan.findMany({
@@ -44,4 +46,6 @@ export function getActiveRodizioPlans() {
   });
 }
 
-export type PublicRodizioPlan = Awaited<ReturnType<typeof getActiveRodizioPlans>>[number];
+export type PublicRodizioPlan = Awaited<
+  ReturnType<typeof getActiveRodizioPlans>
+>[number];

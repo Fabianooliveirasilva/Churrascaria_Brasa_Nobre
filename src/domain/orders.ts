@@ -13,10 +13,20 @@ export type OrderStatus =
 
 export const ORDER_FLOW: Record<OrderType, OrderStatus[]> = {
   PICKUP: ["RECEIVED", "CONFIRMED", "PREPARING", "READY", "COMPLETED"],
-  DELIVERY: ["RECEIVED", "CONFIRMED", "PREPARING", "OUT_FOR_DELIVERY", "COMPLETED"],
+  DELIVERY: [
+    "RECEIVED",
+    "CONFIRMED",
+    "PREPARING",
+    "OUT_FOR_DELIVERY",
+    "COMPLETED",
+  ],
 };
 
-export function canTransitionOrder(type: OrderType, from: OrderStatus, to: OrderStatus): boolean {
+export function canTransitionOrder(
+  type: OrderType,
+  from: OrderStatus,
+  to: OrderStatus,
+): boolean {
   if (from === "COMPLETED" || from === "CANCELLED") return false;
   if (to === "CANCELLED") return true;
   const flow = ORDER_FLOW[type];
@@ -25,14 +35,23 @@ export function canTransitionOrder(type: OrderType, from: OrderStatus, to: Order
 }
 
 /** Horários de retirada ainda possíveis hoje. */
-export function pickupTimeOptions(shifts: Shift[], now: Date, prepMinutes: number, stepMinutes = 15): string[] {
+export function pickupTimeOptions(
+  shifts: Shift[],
+  now: Date,
+  prepMinutes: number,
+  stepMinutes = 15,
+): string[] {
   const { weekday, minutes } = toLocalParts(now);
   const earliest = minutes + prepMinutes;
   const options: string[] = [];
   for (const shift of shiftsOn(shifts, weekday)) {
     const from = Math.max(parseHHmm(shift.opensAt), earliest);
     const close = parseHHmm(shift.closesAt);
-    for (let t = Math.ceil(from / stepMinutes) * stepMinutes; t < close; t += stepMinutes) {
+    for (
+      let t = Math.ceil(from / stepMinutes) * stepMinutes;
+      t < close;
+      t += stepMinutes
+    ) {
       options.push(formatHHmm(t));
     }
   }

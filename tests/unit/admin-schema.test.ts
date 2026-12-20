@@ -13,9 +13,12 @@ describe("valores em reais", () => {
     expect(moneySchema.parse(text)).toBe(cents);
   });
 
-  test.each(["", "abc", "-1", "1,234", "12,3,4", "1000000"])("recusa %j", (text) => {
-    expect(moneySchema.safeParse(text).success).toBe(false);
-  });
+  test.each(["", "abc", "-1", "1,234", "12,3,4", "1000000"])(
+    "recusa %j",
+    (text) => {
+      expect(moneySchema.safeParse(text).success).toBe(false);
+    },
+  );
 });
 
 const product = {
@@ -36,7 +39,9 @@ const product = {
 test("item por peso vendido online exige porção", () => {
   const result = productSchema.safeParse(product);
   expect(result.error?.issues[0]?.path).toEqual(["portionGrams"]);
-  expect(productSchema.parse({ ...product, availableOnline: false })).toMatchObject({
+  expect(
+    productSchema.parse({ ...product, availableOnline: false }),
+  ).toMatchObject({
     priceCents: 18990,
     portionGrams: null,
     imagePath: null,
@@ -45,5 +50,11 @@ test("item por peso vendido online exige porção", () => {
 });
 
 test("foto fora do catálogo é recusada", () => {
-  expect(productSchema.safeParse({ ...product, portionGrams: "400", imagePath: "/etc/passwd" }).success).toBe(false);
+  expect(
+    productSchema.safeParse({
+      ...product,
+      portionGrams: "400",
+      imagePath: "/etc/passwd",
+    }).success,
+  ).toBe(false);
 });

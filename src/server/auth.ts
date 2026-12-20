@@ -17,7 +17,10 @@ export const auth = betterAuth({
     defaultCookieAttributes: {
       httpOnly: true,
       sameSite: "lax",
-      secure: shouldUseSecureCookie(process.env.NODE_ENV, process.env.BETTER_AUTH_URL),
+      secure: shouldUseSecureCookie(
+        process.env.NODE_ENV,
+        process.env.BETTER_AUTH_URL,
+      ),
     },
   },
   plugins: [nextCookies()],

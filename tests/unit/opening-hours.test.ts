@@ -1,6 +1,11 @@
 import { describe, expect, test } from "vitest";
 import { DomainError } from "@/domain/errors";
-import { currentShift, isOpenAt, shiftsOn, validateShift } from "@/domain/opening-hours";
+import {
+  currentShift,
+  isOpenAt,
+  shiftsOn,
+  validateShift,
+} from "@/domain/opening-hours";
 
 const sat = [
   { weekday: 6, opensAt: "19:00", closesAt: "23:00" },
@@ -27,8 +32,14 @@ describe("horários de funcionamento", () => {
   });
 
   test("turno que cruza a meia-noite ou mal formatado é recusado", () => {
-    expect(() => validateShift({ weekday: 1, opensAt: "23:00", closesAt: "01:00" })).toThrow(DomainError);
-    expect(() => validateShift({ weekday: 7, opensAt: "10:00", closesAt: "11:00" })).toThrow(DomainError);
-    expect(() => validateShift({ weekday: 1, opensAt: "abc", closesAt: "11:00" })).toThrow(DomainError);
+    expect(() =>
+      validateShift({ weekday: 1, opensAt: "23:00", closesAt: "01:00" }),
+    ).toThrow(DomainError);
+    expect(() =>
+      validateShift({ weekday: 7, opensAt: "10:00", closesAt: "11:00" }),
+    ).toThrow(DomainError);
+    expect(() =>
+      validateShift({ weekday: 1, opensAt: "abc", closesAt: "11:00" }),
+    ).toThrow(DomainError);
   });
 });

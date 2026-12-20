@@ -5,7 +5,8 @@ import { cx } from "@/lib/cx";
 type Variant = "primary" | "secondary";
 
 const styles: Record<Variant, string> = {
-  primary: "border-ember-500 bg-ember-500 text-charcoal-950 hover:bg-ember-600 hover:border-ember-600",
+  primary:
+    "border-ember-500 bg-ember-500 text-charcoal-950 hover:bg-ember-600 hover:border-ember-600",
   secondary: "border-copper-400 text-cream-100 hover:bg-charcoal-800",
 };
 
@@ -17,10 +18,24 @@ function buttonClass(variant: Variant, className?: string) {
   );
 }
 
-export function Button({ variant = "primary", className, ...props }: ComponentProps<"button"> & { variant?: Variant }) {
-  return <button type="button" className={buttonClass(variant, className)} {...props} />;
+export function Button({
+  variant = "primary",
+  className,
+  ...props
+}: ComponentProps<"button"> & { variant?: Variant }) {
+  return (
+    <button
+      type="button"
+      className={buttonClass(variant, className)}
+      {...props}
+    />
+  );
 }
 
-export function LinkButton({ variant = "primary", className, ...props }: ComponentProps<typeof Link> & { variant?: Variant }) {
+export function LinkButton({
+  variant = "primary",
+  className,
+  ...props
+}: ComponentProps<typeof Link> & { variant?: Variant }) {
   return <Link className={buttonClass(variant, className)} {...props} />;
 }

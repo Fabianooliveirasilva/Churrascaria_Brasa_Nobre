@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { LinkButton } from "@/components/ui/Button";
 import { Container } from "@/components/ui/layout";
 import { cx } from "@/lib/cx";
+import { CartLink } from "./cart/CartLink";
 
 const LINKS = [
   { href: "/rodizio", label: "Rodízio" },
@@ -28,18 +29,22 @@ export function Header({ name }: { name: string }) {
   }, [open]);
 
   return (
-    <header className="border-b border-charcoal-700">
-      <Container className="flex flex-wrap items-center gap-x-8 py-3">
-        <Link href="/" className="inline-flex min-h-12 items-center font-display text-2xl text-copper-400">
+    <header className="border-charcoal-700 border-b">
+      <Container className="flex flex-wrap items-center gap-x-3 py-3 md:gap-x-8">
+        <Link
+          href="/"
+          className="font-display text-copper-400 inline-flex min-h-12 items-center text-xl whitespace-nowrap sm:text-2xl"
+        >
           {name}
         </Link>
+        <CartLink className="ml-auto md:order-last md:ml-0" />
         <button
           ref={toggle}
           type="button"
           aria-expanded={open}
           aria-controls="menu"
           onClick={() => setOpen(!open)}
-          className="ml-auto min-h-12 rounded-sm border border-copper-400 px-4 font-bold md:hidden"
+          className="border-copper-400 min-h-12 rounded-sm border px-4 font-bold md:hidden"
         >
           Menu
         </button>
@@ -56,7 +61,7 @@ export function Header({ name }: { name: string }) {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="inline-flex min-h-12 items-center hover:text-copper-300"
+              className="hover:text-copper-300 inline-flex min-h-12 items-center"
             >
               {link.label}
             </Link>

@@ -35,7 +35,9 @@ test("preço alterado no painel aparece no cardápio", async ({ page }) => {
   await expect(edit.getByRole("status")).toHaveText("Salvo.");
 
   await page.goto("/cardapio");
-  await expect(page.getByRole("article").filter({ hasText: "E2E Cupim" })).toContainText("61,50");
+  await expect(
+    page.getByRole("article").filter({ hasText: "E2E Cupim" }),
+  ).toContainText("61,50");
 });
 
 test("plano desativado some do site", async ({ page }) => {

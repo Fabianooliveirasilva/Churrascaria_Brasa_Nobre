@@ -21,15 +21,23 @@ test("faz uma solicitação de reserva", async ({ page }) => {
   await page.getByRole("radio", { name: /19:00/ }).check();
   await page.getByLabel("Pessoas").fill("2");
   await page.getByRole("radio", { name: "Rodízio" }).check();
-  await page.getByLabel("Qual rodízio?").selectOption({ label: "Rodízio Tradicional" });
+  await page
+    .getByLabel("Qual rodízio?")
+    .selectOption({ label: "Rodízio Tradicional" });
   await page.getByLabel("Nome").fill("E2E Ana");
   await page.getByLabel("Telefone").fill("(11) 98765-4321");
   await page.getByRole("button", { name: "Solicitar reserva" }).click();
-  await expect(page.getByRole("heading", { name: "Solicitação recebida — aguarde a confirmação" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Solicitação recebida — aguarde a confirmação",
+    }),
+  ).toBeVisible();
   await expect(page.getByText(/Código [A-Z2-9]{6}/)).toBeVisible();
 });
 
-test("mostra os erros por campo, mantém o digitado e foca o primeiro", async ({ page }) => {
+test("mostra os erros por campo, mantém o digitado e foca o primeiro", async ({
+  page,
+}) => {
   await page.goto("/reservas");
   await page.getByLabel("Data").fill(openDate());
   await page.getByRole("radio", { name: /19:00/ }).check();
@@ -45,7 +53,9 @@ test("mostra os erros por campo, mantém o digitado e foca o primeiro", async ({
 test("grupo grande é orientado a ligar", async ({ page }) => {
   await page.goto("/reservas");
   await page.getByLabel("Pessoas").fill("20");
-  await expect(page.getByText(/Para grupos com mais de 12 pessoas, ligue/)).toBeVisible();
+  await expect(
+    page.getByText(/Para grupos com mais de 12 pessoas, ligue/),
+  ).toBeVisible();
 });
 
 test("o que é digitado em conexão lenta não se perde", async ({ page }) => {
@@ -55,5 +65,7 @@ test("o que é digitado em conexão lenta não se perde", async ({ page }) => {
   });
   await page.goto("/reservas", { waitUntil: "commit" });
   await page.getByLabel("Pessoas").fill("20");
-  await expect(page.getByText(/Para grupos com mais de 12 pessoas, ligue/)).toBeVisible();
+  await expect(
+    page.getByText(/Para grupos com mais de 12 pessoas, ligue/),
+  ).toBeVisible();
 });

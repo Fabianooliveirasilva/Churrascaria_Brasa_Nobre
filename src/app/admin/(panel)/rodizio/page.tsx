@@ -12,7 +12,11 @@ export default async function RodizioAdminPage() {
     <div className="grid gap-4">
       <h1 className="text-4xl">Rodízio</h1>
       {plans.map((plan) => (
-        <Panel key={plan.id} title={`Editar ${plan.name}`} note={plan.active ? undefined : "desativado"}>
+        <Panel
+          key={plan.id}
+          title={`Editar ${plan.name}`}
+          note={plan.active ? undefined : "desativado"}
+        >
           <PlanForm plan={plan} />
         </Panel>
       ))}

@@ -8,17 +8,22 @@ import { getSettings } from "@/server/services/settings";
 
 export const metadata: Metadata = {
   title: "Reservas",
-  description: "Solicite sua mesa: escolha data, horário com vagas e a modalidade.",
+  description:
+    "Solicite sua mesa: escolha data, horário com vagas e a modalidade.",
 };
 
 export default async function ReservationsPage() {
-  const [settings, plans] = await Promise.all([getSettings(), getActiveRodizioPlans()]);
+  const [settings, plans] = await Promise.all([
+    getSettings(),
+    getActiveRodizioPlans(),
+  ]);
   const today = toLocalParts(getNow()).date;
   return (
     <Container className="max-w-3xl pt-12">
       <h1 className="text-4xl sm:text-6xl">Reservas</h1>
-      <p className="mt-4 mb-10 max-w-[60ch] text-cream-300">
-        Sua solicitação fica pendente até a casa confirmar. Não há cobrança antecipada.
+      <p className="text-cream-300 mt-4 mb-10 max-w-[60ch]">
+        Sua solicitação fica pendente até a casa confirmar. Não há cobrança
+        antecipada.
       </p>
       <ReservationForm
         phone={settings.phone}

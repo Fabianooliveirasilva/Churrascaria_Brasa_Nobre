@@ -17,11 +17,19 @@ export default async function MenuAdminPage() {
         <CategoryForm />
       </Panel>
       {menu.map((category) => (
-        <section key={category.id} aria-labelledby={`cat-${category.id}`} className="grid gap-2">
+        <section
+          key={category.id}
+          aria-labelledby={`cat-${category.id}`}
+          className="grid gap-2"
+        >
           <h2 id={`cat-${category.id}`} className="text-2xl">
             {category.name}
           </h2>
-          {category.active ? null : <p className="text-copper-300">Categoria desativada: não aparece no site.</p>}
+          {category.active ? null : (
+            <p className="text-copper-300">
+              Categoria desativada: não aparece no site.
+            </p>
+          )}
           <Panel title={`Editar categoria ${category.name}`}>
             <CategoryForm category={category} />
           </Panel>
@@ -29,11 +37,19 @@ export default async function MenuAdminPage() {
             <Panel
               key={product.id}
               title={`Editar ${product.name}`}
-              note={[formatBRL(product.priceCents), !product.active && "desativado", !product.available && "indisponível hoje"]
+              note={[
+                formatBRL(product.priceCents),
+                !product.active && "desativado",
+                !product.available && "indisponível hoje",
+              ]
                 .filter(Boolean)
                 .join(", ")}
             >
-              <ProductForm product={product} categoryId={category.id} categories={categories} />
+              <ProductForm
+                product={product}
+                categoryId={category.id}
+                categories={categories}
+              />
             </Panel>
           ))}
           <Panel title="Novo produto">

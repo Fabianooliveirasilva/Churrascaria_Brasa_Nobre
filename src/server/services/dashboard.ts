@@ -8,7 +8,10 @@ export async function getDashboard(now = getNow()) {
   const today = toLocalParts(now).date;
   const [reservationsToday, orders, slots, settings] = await Promise.all([
     prisma.reservation.findMany({
-      where: { date: new Date(`${today}T00:00:00Z`), status: { in: ["PENDING", "CONFIRMED"] } },
+      where: {
+        date: new Date(`${today}T00:00:00Z`),
+        status: { in: ["PENDING", "CONFIRMED"] },
+      },
       orderBy: { time: "asc" },
     }),
     prisma.order.groupBy({

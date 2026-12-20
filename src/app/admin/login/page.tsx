@@ -5,7 +5,10 @@ import { LoginForm } from "@/components/admin/actions";
 import { Container } from "@/components/ui/layout";
 import { assertAdmin } from "@/server/require-admin";
 
-export const metadata: Metadata = { title: "Entrar no painel", robots: { index: false } };
+export const metadata: Metadata = {
+  title: "Entrar no painel",
+  robots: { index: false },
+};
 export const dynamic = "force-dynamic";
 
 export default async function LoginPage() {

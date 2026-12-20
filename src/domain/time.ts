@@ -13,7 +13,9 @@ const parts = new Intl.DateTimeFormat("en-US", {
 });
 
 function read(instant: Date) {
-  const map = Object.fromEntries(parts.formatToParts(instant).map((p) => [p.type, p.value]));
+  const map = Object.fromEntries(
+    parts.formatToParts(instant).map((p) => [p.type, p.value]),
+  );
   return {
     date: `${map.year}-${map.month}-${map.day}`,
     minutes: Number(map.hour) * 60 + Number(map.minute),
@@ -25,7 +27,11 @@ export function weekdayOf(date: string): number {
 }
 
 /** Data, dia da semana (0 = domingo) e minutos do dia no fuso do restaurante. */
-export function toLocalParts(instant: Date): { date: string; weekday: number; minutes: number } {
+export function toLocalParts(instant: Date): {
+  date: string;
+  weekday: number;
+  minutes: number;
+} {
   const { date, minutes } = read(instant);
   return { date, weekday: weekdayOf(date), minutes };
 }

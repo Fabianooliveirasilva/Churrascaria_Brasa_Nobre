@@ -7,9 +7,11 @@ import { Button } from "@/components/ui/Button";
 import { Field, Input } from "@/components/ui/Field";
 import type { ReservationStatus } from "@/domain/reservations";
 import {
+  changeOrderStatus,
   changeReservationStatus,
   setServiceEnabled,
 } from "@/server/actions/admin";
+import type { OrderStatus } from "@/domain/orders";
 import { loginAction, logoutAction } from "@/server/actions/auth";
 import type { ActionResult } from "@/server/actions/result";
 
@@ -40,6 +42,31 @@ export function ReservationButtons({
           variant={i === 0 ? "primary" : "secondary"}
           disabled={pending}
           onClick={() => run(() => changeReservationStatus(id, option.status))}
+        >
+          {option.label}
+        </Button>
+      ))}
+      {error ? <p role="alert">{error}</p> : null}
+    </div>
+  );
+}
+
+export function OrderButtons({
+  id,
+  options,
+}: {
+  id: string;
+  options: { status: OrderStatus; label: string }[];
+}) {
+  const { pending, error, run } = useAction();
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      {options.map((option) => (
+        <Button
+          key={option.status}
+          variant={option.status === "CANCELLED" ? "secondary" : "primary"}
+          disabled={pending}
+          onClick={() => run(() => changeOrderStatus(id, option.status))}
         >
           {option.label}
         </Button>

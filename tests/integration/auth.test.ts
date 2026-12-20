@@ -17,7 +17,10 @@ async function signInCookie(password: string) {
     .getSetCookie()
     .map((c) => c.split(";")[0])
     .join("; ");
-  return { setCookie: headers.getSetCookie(), request: new Headers({ cookie }) };
+  return {
+    setCookie: headers.getSetCookie(),
+    request: new Headers({ cookie }),
+  };
 }
 
 describe("autenticação do admin", () => {
@@ -28,21 +31,30 @@ describe("autenticação do admin", () => {
   afterAll(() => prisma.$disconnect());
 
   test("sem sessão é recusado com UNAUTHORIZED", async () => {
-    await expect(assertAdmin(new Headers())).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(assertAdmin(new Headers())).rejects.toMatchObject({
+      code: "UNAUTHORIZED",
+    });
   });
 
   test("login válido libera o admin com cookie httpOnly e sameSite=lax", async () => {
     const { setCookie, request } = await signInCookie(PASSWORD);
-    const user = await prisma.user.findUniqueOrThrow({ where: { email: EMAIL } });
+    const user = await prisma.user.findUniqueOrThrow({
+      where: { email: EMAIL },
+    });
     await expect(assertAdmin(request)).resolves.toEqual({ userId: user.id });
     expect(setCookie.join(" ")).toMatch(/HttpOnly/i);
     expect(setCookie.join(" ")).toMatch(/SameSite=Lax/i);
   });
 
   test("usuário sem papel ADMIN é recusado", async () => {
-    await prisma.user.update({ where: { email: EMAIL }, data: { role: "OUTRO" } });
+    await prisma.user.update({
+      where: { email: EMAIL },
+      data: { role: "OUTRO" },
+    });
     const { request } = await signInCookie(PASSWORD);
-    await expect(assertAdmin(request)).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(assertAdmin(request)).rejects.toMatchObject({
+      code: "UNAUTHORIZED",
+    });
   });
 
   test("senha errada falha", async () => {

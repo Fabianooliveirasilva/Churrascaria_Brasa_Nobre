@@ -9,19 +9,29 @@ const sat = [
 describe("pedidos", () => {
   test("fluxo por tipo", () => {
     expect(canTransitionOrder("PICKUP", "PREPARING", "READY")).toBe(true);
-    expect(canTransitionOrder("PICKUP", "PREPARING", "OUT_FOR_DELIVERY")).toBe(false);
-    expect(canTransitionOrder("DELIVERY", "PREPARING", "OUT_FOR_DELIVERY")).toBe(true);
+    expect(canTransitionOrder("PICKUP", "PREPARING", "OUT_FOR_DELIVERY")).toBe(
+      false,
+    );
+    expect(
+      canTransitionOrder("DELIVERY", "PREPARING", "OUT_FOR_DELIVERY"),
+    ).toBe(true);
     expect(canTransitionOrder("DELIVERY", "RECEIVED", "PREPARING")).toBe(false);
   });
 
   test("cancelar só de estado não final", () => {
     expect(canTransitionOrder("DELIVERY", "RECEIVED", "CANCELLED")).toBe(true);
-    expect(canTransitionOrder("DELIVERY", "COMPLETED", "CANCELLED")).toBe(false);
+    expect(canTransitionOrder("DELIVERY", "COMPLETED", "CANCELLED")).toBe(
+      false,
+    );
     expect(canTransitionOrder("PICKUP", "CANCELLED", "CONFIRMED")).toBe(false);
   });
 
   test("horários de retirada a partir de agora + preparo", () => {
-    const options = pickupTimeOptions(sat, new Date("2026-12-19T15:07:00Z"), 30);
+    const options = pickupTimeOptions(
+      sat,
+      new Date("2026-12-19T15:07:00Z"),
+      30,
+    );
     expect(options[0]).toBe("12:45");
     expect(options).toContain("14:45");
     expect(options).not.toContain("15:00");
@@ -30,6 +40,8 @@ describe("pedidos", () => {
   });
 
   test("sem horário possível depois do último turno", () => {
-    expect(pickupTimeOptions(sat, new Date("2026-12-20T01:50:00Z"), 30)).toEqual([]);
+    expect(
+      pickupTimeOptions(sat, new Date("2026-12-20T01:50:00Z"), 30),
+    ).toEqual([]);
   });
 });

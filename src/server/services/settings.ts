@@ -1,7 +1,9 @@
 import { cache } from "react";
 import { prisma } from "../db";
 
-export const getSettings = cache(() => prisma.businessSettings.findUniqueOrThrow({ where: { id: "singleton" } }));
+export const getSettings = cache(() =>
+  prisma.businessSettings.findUniqueOrThrow({ where: { id: "singleton" } }),
+);
 
 export const getOpeningHours = cache(() =>
   prisma.openingHours.findMany({

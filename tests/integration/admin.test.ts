@@ -30,8 +30,16 @@ const EMAIL = "admin@teste.local";
 const PASSWORD = "senha-de-teste-123";
 
 async function signIn() {
-  const { headers } = await auth.api.signInEmail({ body: { email: EMAIL, password: PASSWORD }, returnHeaders: true });
-  request.headers = new Headers({ cookie: headers.getSetCookie().map((c) => c.split(";")[0]).join("; ") });
+  const { headers } = await auth.api.signInEmail({
+    body: { email: EMAIL, password: PASSWORD },
+    returnHeaders: true,
+  });
+  request.headers = new Headers({
+    cookie: headers
+      .getSetCookie()
+      .map((c) => c.split(";")[0])
+      .join("; "),
+  });
 }
 
 let refs: SeedRefs;
@@ -69,7 +77,12 @@ const plan = () => ({
   prices: [{ label: "Adulto", price: "99,90" }],
   availability: [{ weekday: 6, startsAt: "11:30", endsAt: "15:00" }],
 });
-const area = { name: "Bairro Novo", fee: "7,50", estimatedMinutes: "30", active: true };
+const area = {
+  name: "Bairro Novo",
+  fee: "7,50",
+  estimatedMinutes: "30",
+  active: true,
+};
 const settings = {
   name: "Outra Casa",
   phone: "(11) 3333-4444",
@@ -91,7 +104,16 @@ const settings = {
 
 const book = (status: "PENDING" | "COMPLETED" = "PENDING") =>
   prisma.reservation.create({
-    data: { code: "ABC234", name: "Ana", phone: "11999998888", date: new Date("2026-12-20T00:00:00Z"), time: "19:00", partySize: 4, modality: "UNDECIDED", status },
+    data: {
+      code: "ABC234",
+      name: "Ana",
+      phone: "11999998888",
+      date: new Date("2026-12-20T00:00:00Z"),
+      time: "19:00",
+      partySize: 4,
+      modality: "UNDECIDED",
+      status,
+    },
   });
 
 async function snapshot() {
@@ -123,7 +145,11 @@ test("toda action administrativa recusa chamada sem sessão e nada é gravado", 
     () => setServiceEnabled("delivery", false),
     () => changeOrderStatus("qualquer", "CONFIRMED"),
   ];
-  for (const call of calls) expect(await call()).toEqual({ ok: false, error: "Acesso não autorizado." });
+  for (const call of calls)
+    expect(await call()).toEqual({
+      ok: false,
+      error: "Acesso não autorizado.",
+    });
   expect(await snapshot()).toBe(before);
 });
 
@@ -133,65 +159,141 @@ describe("com sessão de admin", () => {
   test("cria categoria com endereço amigável e não colide com nome repetido", async () => {
     expect((await saveCategory(category)).ok).toBe(true);
     expect((await saveCategory(category)).ok).toBe(true);
-    const slugs = (await prisma.menuCategory.findMany({ where: { name: "Sucos" } })).map((c) => c.slug).sort();
+    const slugs = (
+      await prisma.menuCategory.findMany({ where: { name: "Sucos" } })
+    )
+      .map((c) => c.slug)
+      .sort();
     expect(slugs).toEqual(["sucos", "sucos-2"]);
   });
 
   test("cria e edita produto, mantendo o slug", async () => {
     expect((await saveProduct(product())).ok).toBe(true);
-    const created = await prisma.product.findUniqueOrThrow({ where: { slug: "maminha" } });
+    const created = await prisma.product.findUniqueOrThrow({
+      where: { slug: "maminha" },
+    });
     expect(created.priceCents).toBe(7900);
-    expect((await saveProduct({ ...product(), id: created.id, name: "Maminha premium", price: "89,00" })).ok).toBe(true);
-    expect(await prisma.product.findUniqueOrThrow({ where: { id: created.id } })).toMatchObject({ slug: "maminha", priceCents: 8900, name: "Maminha premium" });
+    expect(
+      (
+        await saveProduct({
+          ...product(),
+          id: created.id,
+          name: "Maminha premium",
+          price: "89,00",
+        })
+      ).ok,
+    ).toBe(true);
+    expect(
+      await prisma.product.findUniqueOrThrow({ where: { id: created.id } }),
+    ).toMatchObject({
+      slug: "maminha",
+      priceCents: 8900,
+      name: "Maminha premium",
+    });
   });
 
   test("não libera venda online de item por peso sem porção", async () => {
-    await prisma.product.update({ where: { id: refs.weightProductId }, data: { portionGrams: null, availableOnline: false } });
-    const result = await setProductFlagsAction(refs.weightProductId, { availableOnline: true });
-    expect(result).toMatchObject({ ok: false, error: expect.stringMatching(/porção/) });
+    await prisma.product.update({
+      where: { id: refs.weightProductId },
+      data: { portionGrams: null, availableOnline: false },
+    });
+    const result = await setProductFlagsAction(refs.weightProductId, {
+      availableOnline: true,
+    });
+    expect(result).toMatchObject({
+      ok: false,
+      error: expect.stringMatching(/porção/),
+    });
   });
 
   test("devolve o erro de cada campo", async () => {
     const result = await saveProduct({ ...product(), name: "", price: "x" });
     expect(result.ok).toBe(false);
-    expect(Object.keys(result.fieldErrors ?? {}).sort()).toEqual(["name", "price"]);
+    expect(Object.keys(result.fieldErrors ?? {}).sort()).toEqual([
+      "name",
+      "price",
+    ]);
   });
 
   test("troca preços e disponibilidade do rodízio sem deixar órfãos", async () => {
     expect((await saveRodizioPlan(plan())).ok).toBe(true);
-    expect(await prisma.rodizioPrice.findMany()).toMatchObject([{ label: "Adulto", priceCents: 9990 }]);
+    expect(await prisma.rodizioPrice.findMany()).toMatchObject([
+      { label: "Adulto", priceCents: 9990 },
+    ]);
     expect(await prisma.rodizioAvailability.count()).toBe(1);
   });
 
   test("recusa turnos sobrepostos ou invertidos e aceita encostados", async () => {
-    const shift = (opensAt: string, closesAt: string) => ({ weekday: 1, opensAt, closesAt });
-    expect((await saveOpeningHours([shift("11:00", "15:00"), shift("14:00", "18:00")])).ok).toBe(false);
+    const shift = (opensAt: string, closesAt: string) => ({
+      weekday: 1,
+      opensAt,
+      closesAt,
+    });
+    expect(
+      (
+        await saveOpeningHours([
+          shift("11:00", "15:00"),
+          shift("14:00", "18:00"),
+        ])
+      ).ok,
+    ).toBe(false);
     expect((await saveOpeningHours([shift("18:00", "17:00")])).ok).toBe(false);
     expect(await prisma.openingHours.count()).toBe(14);
-    expect((await saveOpeningHours([shift("11:00", "15:00"), shift("15:00", "18:00")])).ok).toBe(true);
+    expect(
+      (
+        await saveOpeningHours([
+          shift("11:00", "15:00"),
+          shift("15:00", "18:00"),
+        ])
+      ).ok,
+    ).toBe(true);
     expect(await prisma.openingHours.count()).toBe(2);
   });
 
   test("reserva concluída não volta para pendente", async () => {
     const reservation = await book("COMPLETED");
-    expect(await changeReservationStatus(reservation.id, "PENDING")).toMatchObject({ ok: false });
-    expect((await prisma.reservation.findUniqueOrThrow({ where: { id: reservation.id } })).status).toBe("COMPLETED");
+    expect(
+      await changeReservationStatus(reservation.id, "PENDING"),
+    ).toMatchObject({ ok: false });
+    expect(
+      (
+        await prisma.reservation.findUniqueOrThrow({
+          where: { id: reservation.id },
+        })
+      ).status,
+    ).toBe("COMPLETED");
   });
 
   test("confirma reserva pendente", async () => {
     const reservation = await book();
-    expect((await changeReservationStatus(reservation.id, "CONFIRMED")).ok).toBe(true);
+    expect(
+      (await changeReservationStatus(reservation.id, "CONFIRMED")).ok,
+    ).toBe(true);
   });
 
   test("salva bairro e configurações; nome de bairro repetido é recusado", async () => {
     expect((await saveDeliveryArea(area)).ok).toBe(true);
-    expect(await saveDeliveryArea(area)).toMatchObject({ ok: false, error: expect.stringMatching(/Já existe/) });
+    expect(await saveDeliveryArea(area)).toMatchObject({
+      ok: false,
+      error: expect.stringMatching(/Já existe/),
+    });
     expect((await saveSettings(settings)).ok).toBe(true);
-    expect(await prisma.businessSettings.findUniqueOrThrow({ where: { id: "singleton" } })).toMatchObject({ name: "Outra Casa", orderMinTotalCents: 3000, mapUrl: null });
+    expect(
+      await prisma.businessSettings.findUniqueOrThrow({
+        where: { id: "singleton" },
+      }),
+    ).toMatchObject({
+      name: "Outra Casa",
+      orderMinTotalCents: 3000,
+      mapUrl: null,
+    });
   });
 
   test("link de mapa só aceita https", async () => {
-    expect((await saveSettings({ ...settings, mapUrl: "javascript:alert(1)" })).fieldErrors).toHaveProperty("mapUrl");
+    expect(
+      (await saveSettings({ ...settings, mapUrl: "javascript:alert(1)" }))
+        .fieldErrors,
+    ).toHaveProperty("mapUrl");
   });
 
   test("painel do dia mostra reservas, pedidos e vagas", async () => {
@@ -199,15 +301,24 @@ describe("com sessão de admin", () => {
     const dashboard = await getDashboard(new Date("2026-12-20T15:00:00Z"));
     expect(dashboard.reservationsToday).toHaveLength(1);
     expect(dashboard.ordersInProgress.RECEIVED).toBe(0);
-    expect(dashboard.nextSlots.find((s) => s.time === "19:00")?.remaining).toBe(36);
-    expect(dashboard).toMatchObject({ pickupEnabled: true, deliveryEnabled: true });
+    expect(dashboard.nextSlots.find((s) => s.time === "19:00")?.remaining).toBe(
+      36,
+    );
+    expect(dashboard).toMatchObject({
+      pickupEnabled: true,
+      deliveryEnabled: true,
+    });
   });
 });
 
 test("login bloqueia depois de 5 tentativas", async () => {
   request.headers = new Headers({ "x-forwarded-for": "10.9.9.9" });
   for (let i = 0; i < 5; i++) {
-    expect(await loginAction({ email: EMAIL, password: "errada-000000" })).toEqual({ ok: false, error: "E-mail ou senha inválidos." });
+    expect(
+      await loginAction({ email: EMAIL, password: "errada-000000" }),
+    ).toEqual({ ok: false, error: "E-mail ou senha inválidos." });
   }
-  expect(await loginAction({ email: EMAIL, password: PASSWORD })).toMatchObject({ ok: false, error: expect.stringMatching(/Muitas tentativas/) });
+  expect(await loginAction({ email: EMAIL, password: PASSWORD })).toMatchObject(
+    { ok: false, error: expect.stringMatching(/Muitas tentativas/) },
+  );
 });

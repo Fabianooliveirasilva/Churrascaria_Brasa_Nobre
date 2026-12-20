@@ -17,7 +17,9 @@ export async function sql(query: string, values: unknown[] = []) {
 /** Um IP por teste para não esbarrar nos limites de envio. */
 export async function uniqueIp(page: Page) {
   const octet = () => Math.floor(Math.random() * 250) + 1;
-  await page.setExtraHTTPHeaders({ "x-forwarded-for": `10.${octet()}.${octet()}.${octet()}` });
+  await page.setExtraHTTPHeaders({
+    "x-forwarded-for": `10.${octet()}.${octet()}.${octet()}`,
+  });
 }
 
 export async function login(page: Page) {
@@ -25,6 +27,8 @@ export async function login(page: Page) {
   await page.getByLabel("E-mail").fill(process.env.ADMIN_EMAIL!);
   await page.getByLabel("Senha").fill(process.env.ADMIN_PASSWORD!);
   await page.getByRole("button", { name: "Entrar" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Hoje" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Hoje" }),
+  ).toBeVisible();
   await expect(page).toHaveTitle("Hoje (painel) — Brasa Nobre");
 }
