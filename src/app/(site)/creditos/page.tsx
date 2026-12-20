@@ -9,8 +9,8 @@ export default function CreditsPage() {
     <Container className="max-w-3xl pt-12">
       <h1 className="text-4xl sm:text-5xl">Créditos das imagens</h1>
       <p className="text-cream-300 mt-4">
-        Fotos do Wikimedia Commons, redimensionadas. São ilustrativas e não
-        mostram os pratos desta casa.
+        Fotos com licença livre, redimensionadas e, em alguns casos, recortadas
+        ou ajustadas. São ilustrativas e não mostram os pratos desta casa.
       </p>
       <ul className="mt-8 grid gap-4">
         {FOOD_IMAGES.map(({ src, alt, credit }) =>

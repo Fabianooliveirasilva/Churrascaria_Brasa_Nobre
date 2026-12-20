@@ -43,8 +43,10 @@ async function main() {
     {
       slug: "tradicional",
       name: "Rodízio Tradicional",
-      description: "[DEMO] Os cortes clássicos da brasa, servidos no espeto à mesa.",
-      includes: "Picanha, maminha, fraldinha, costela, linguiça, frango, buffet de saladas e acompanhamentos.",
+      description:
+        "[DEMO] Os cortes clássicos da brasa, servidos no espeto à mesa.",
+      includes:
+        "Picanha, maminha, fraldinha, costela, linguiça, frango, buffet de saladas e acompanhamentos.",
       conditions: "Valor por pessoa. Bebidas e sobremesas à parte.",
       adult: 8990,
       child: 4490,
@@ -53,8 +55,10 @@ async function main() {
       slug: "premium",
       name: "Rodízio Premium",
       description: "[DEMO] O tradicional acrescido de cortes nobres.",
-      includes: "Tudo do Tradicional mais ancho, chorizo, carré de cordeiro e sobremesa da casa.",
-      conditions: "Valor por pessoa. Toda a mesa deve optar pelo mesmo plano. Bebidas à parte.",
+      includes:
+        "Tudo do Tradicional mais ancho, chorizo, carré de cordeiro e sobremesa da casa.",
+      conditions:
+        "Valor por pessoa. Toda a mesa deve optar pelo mesmo plano. Bebidas à parte.",
       adult: 12990,
       child: 6490,
     },
@@ -93,53 +97,177 @@ async function main() {
       slug: "cortes-na-brasa",
       name: "Cortes na brasa",
       items: [
-        { slug: "picanha", name: "Picanha", description: "Fatiada, com capa de gordura tostada e sal grosso.", pricingUnit: "WEIGHT_KG", priceCents: 18990, portionGrams: 400, serves: "serve 2", imagePath: "/images/picanha-fatiada.jpeg" },
-        { slug: "contrafile", name: "Contrafilé", description: "Peça alta grelhada em fogo forte.", pricingUnit: "WEIGHT_KG", priceCents: 14990, portionGrams: 400, serves: "serve 2", imagePath: "/images/picanha-na-chama.jpeg" },
-        { slug: "costela", name: "Costela no fogo de chão", description: "Assada lentamente por horas.", pricingUnit: "PORTION", priceCents: 8900, serves: "serve 2", imagePath: "/images/pratos/costela.jpeg" },
-        { slug: "linguica-artesanal", name: "Linguiça artesanal", description: "Pernil suíno e ervas, grelhada na hora.", pricingUnit: "PORTION", priceCents: 4200, imagePath: "/images/pratos/linguica-artesanal.jpeg" },
-        { slug: "frango-na-brasa", name: "Sobrecoxa na brasa", description: "Marinada em limão e alho.", pricingUnit: "PORTION", priceCents: 4600, imagePath: "/images/pratos/frango-na-brasa.jpeg" },
+        {
+          slug: "picanha",
+          name: "Picanha",
+          description: "Fatiada, com capa de gordura tostada e sal grosso.",
+          pricingUnit: "WEIGHT_KG",
+          priceCents: 18990,
+          portionGrams: 400,
+          serves: "serve 2",
+          imagePath: "/images/picanha-fatiada.jpeg",
+        },
+        {
+          slug: "contrafile",
+          name: "Contrafilé",
+          description: "Peça alta grelhada em fogo forte.",
+          pricingUnit: "WEIGHT_KG",
+          priceCents: 14990,
+          portionGrams: 400,
+          serves: "serve 2",
+          imagePath: "/images/picanha-na-chama.jpeg",
+        },
+        {
+          slug: "costela",
+          name: "Costela no fogo de chão",
+          description: "Assada lentamente por horas.",
+          pricingUnit: "PORTION",
+          priceCents: 8900,
+          serves: "serve 2",
+          imagePath: "/images/pratos/costela.jpeg",
+        },
+        {
+          slug: "linguica-artesanal",
+          name: "Linguiça artesanal",
+          description: "Pernil suíno e ervas, grelhada na hora.",
+          pricingUnit: "PORTION",
+          priceCents: 4200,
+          imagePath: "/images/pratos/linguica-artesanal.jpeg",
+        },
+        {
+          slug: "frango-na-brasa",
+          name: "Sobrecoxa na brasa",
+          description: "Marinada em limão e alho.",
+          pricingUnit: "PORTION",
+          priceCents: 4600,
+          imagePath: "/images/pratos/frango-na-brasa.jpeg",
+        },
       ],
     },
     {
       slug: "acompanhamentos",
       name: "Acompanhamentos",
       items: [
-        { slug: "farofa-da-casa", name: "Farofa da casa", description: "Crocante, com bacon e cebola.", pricingUnit: "PORTION", priceCents: 1800, imagePath: "/images/pratos/farofa-da-casa.jpeg" },
-        { slug: "arroz-biro-biro", name: "Arroz biro-biro", description: "Com ovos, bacon e batata palha.", pricingUnit: "PORTION", priceCents: 2600 },
-        { slug: "mandioca-frita", name: "Mandioca frita", description: "Sequinha por fora, macia por dentro.", pricingUnit: "PORTION", priceCents: 2400, imagePath: "/images/pratos/mandioca-frita.jpeg" },
+        {
+          slug: "farofa-da-casa",
+          name: "Farofa da casa",
+          description: "Crocante, com bacon e cebola.",
+          pricingUnit: "PORTION",
+          priceCents: 1800,
+          imagePath: "/images/pratos/farofa-da-casa.jpeg",
+        },
+        {
+          slug: "arroz-biro-biro",
+          name: "Arroz biro-biro",
+          description: "Com ovos, bacon e batata palha.",
+          pricingUnit: "PORTION",
+          priceCents: 2600,
+          imagePath: "/images/pratos/arroz-biro-biro.jpeg",
+        },
+        {
+          slug: "mandioca-frita",
+          name: "Mandioca frita",
+          description: "Sequinha por fora, macia por dentro.",
+          pricingUnit: "PORTION",
+          priceCents: 2400,
+          imagePath: "/images/pratos/mandioca-frita.jpeg",
+        },
       ],
     },
     {
       slug: "entradas",
       name: "Entradas",
       items: [
-        { slug: "pao-de-alho", name: "Pão de alho", description: "Na brasa, 4 unidades.", pricingUnit: "PORTION", priceCents: 2200 },
-        { slug: "queijo-coalho", name: "Queijo coalho", description: "Grelhado, com melaço de cana.", pricingUnit: "PORTION", priceCents: 2800, imagePath: "/images/pratos/queijo-coalho.jpeg" },
+        {
+          slug: "pao-de-alho",
+          name: "Pão de alho",
+          description: "Na brasa, 4 unidades.",
+          pricingUnit: "PORTION",
+          priceCents: 2200,
+          imagePath: "/images/pratos/pao-de-alho.jpeg",
+        },
+        {
+          slug: "queijo-coalho",
+          name: "Queijo coalho",
+          description: "Grelhado, com melaço de cana.",
+          pricingUnit: "PORTION",
+          priceCents: 2800,
+          imagePath: "/images/pratos/queijo-coalho.jpeg",
+        },
       ],
     },
     {
       slug: "saladas",
       name: "Saladas",
       items: [
-        { slug: "salada-da-casa", name: "Salada da casa", description: "Folhas, tomate, cebola roxa e molho cítrico.", pricingUnit: "PORTION", priceCents: 2400 },
-        { slug: "vinagrete", name: "Vinagrete", description: "Tomate, cebola, pimentão e cheiro-verde.", pricingUnit: "PORTION", priceCents: 1200 },
+        {
+          slug: "salada-da-casa",
+          name: "Salada da casa",
+          description: "Folhas, tomate, cebola roxa e molho cítrico.",
+          pricingUnit: "PORTION",
+          priceCents: 2400,
+          imagePath: "/images/pratos/salada-verde.jpeg",
+        },
+        {
+          slug: "vinagrete",
+          name: "Vinagrete",
+          description: "Tomate, cebola, pimentão e cheiro-verde.",
+          pricingUnit: "PORTION",
+          priceCents: 1200,
+          imagePath: "/images/pratos/vinagrete.jpeg",
+        },
       ],
     },
     {
       slug: "sobremesas",
       name: "Sobremesas",
       items: [
-        { slug: "pudim", name: "Pudim de leite", description: "Fatia com calda de caramelo.", pricingUnit: "UNIT", priceCents: 1600, imagePath: "/images/pratos/pudim.jpeg" },
-        { slug: "abacaxi-na-brasa", name: "Abacaxi na brasa", description: "Com canela e açúcar.", pricingUnit: "PORTION", priceCents: 1900 },
+        {
+          slug: "pudim",
+          name: "Pudim de leite",
+          description: "Fatia com calda de caramelo.",
+          pricingUnit: "UNIT",
+          priceCents: 1600,
+          imagePath: "/images/pratos/pudim.jpeg",
+        },
+        {
+          slug: "abacaxi-na-brasa",
+          name: "Abacaxi na brasa",
+          description: "Com canela e açúcar.",
+          pricingUnit: "PORTION",
+          priceCents: 1900,
+          imagePath: "/images/pratos/abacaxi-na-brasa.jpeg",
+        },
       ],
     },
     {
       slug: "bebidas",
       name: "Bebidas",
       items: [
-        { slug: "refrigerante", name: "Refrigerante", description: "Lata 350 ml.", pricingUnit: "UNIT", priceCents: 900, imagePath: "/images/pratos/refrigerante.jpeg" },
-        { slug: "suco-natural", name: "Suco natural", description: "Copo 400 ml.", pricingUnit: "UNIT", priceCents: 1400 },
-        { slug: "agua", name: "Água mineral", description: "500 ml, com ou sem gás.", pricingUnit: "UNIT", priceCents: 600, imagePath: "/images/pratos/agua.jpeg" },
+        {
+          slug: "refrigerante",
+          name: "Refrigerante",
+          description: "Lata 350 ml.",
+          pricingUnit: "UNIT",
+          priceCents: 900,
+          imagePath: "/images/pratos/refrigerante.jpeg",
+        },
+        {
+          slug: "suco-natural",
+          name: "Suco natural",
+          description: "Copo 400 ml.",
+          pricingUnit: "UNIT",
+          priceCents: 1400,
+          imagePath: "/images/pratos/suco-natural.jpeg",
+        },
+        {
+          slug: "agua",
+          name: "Água mineral",
+          description: "500 ml, com ou sem gás.",
+          pricingUnit: "UNIT",
+          priceCents: 600,
+          imagePath: "/images/pratos/agua.jpeg",
+        },
       ],
     },
   ];
@@ -165,7 +293,11 @@ async function main() {
     { name: "Alto da Serra", feeCents: 1500, estimatedMinutes: 65 },
   ];
   for (const area of areas) {
-    await prisma.deliveryArea.upsert({ where: { name: area.name }, update: {}, create: area });
+    await prisma.deliveryArea.upsert({
+      where: { name: area.name },
+      update: {},
+      create: area,
+    });
   }
 
   const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;

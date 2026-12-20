@@ -83,7 +83,7 @@ O projeto foi pensado para Vercel + Neon. Antes de publicar:
 - Sem feriados/fechamentos especiais e sem turnos que passam da meia-noite.
 - Um único perfil (administrador); não há troca de senha pela tela.
 - O admin escolhe fotos entre as que já estão no projeto; não há envio de arquivos.
-- Imagens ilustrativas. As fotos em `public/images/pratos/` vêm do Wikimedia Commons (créditos em `/creditos`);
+- Imagens ilustrativas. As fotos em `public/images/pratos/` têm licença livre (Wikimedia Commons e Flickr, créditos em `/creditos`);
   a licença das demais deve ser confirmada antes de uso comercial.
 
 Documentos: [design](docs/superpowers/specs/2026-12-19-brasa-nobre-design.md),

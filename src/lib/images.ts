@@ -157,6 +157,81 @@ export const FOOD_IMAGES: SiteImage[] = [
         "https://commons.wikimedia.org/wiki/File:Ice_water_(11462178684).jpg",
     },
   },
+  {
+    src: "/images/pratos/arroz-biro-biro.jpeg",
+    alt: "Arroz com bacon e cheiro-verde na frigideira",
+    width: 960,
+    height: 720,
+    credit: {
+      author: "Cesar Vieira",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/w/index.php?curid=145267916",
+    },
+  },
+  {
+    src: "/images/pratos/pao-de-alho.jpeg",
+    alt: "Fatias de pão de alho douradas",
+    width: 960,
+    height: 720,
+    credit: {
+      author: "avlxyz",
+      license: "CC BY-SA 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+      source: "https://www.flickr.com/photos/10559879@N00/815661431",
+    },
+  },
+  {
+    src: "/images/pratos/vinagrete.jpeg",
+    alt: "Vinagrete de tomate e cebola em pote",
+    width: 960,
+    height: 720,
+    credit: {
+      author: "El Gran Dee",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      source: "https://www.flickr.com/photos/13275668@N07/1899440395",
+    },
+  },
+  {
+    src: "/images/pratos/salada-verde.jpeg",
+    alt: "Salada de folhas, tomate e cebola",
+    width: 960,
+    height: 717,
+    credit: {
+      author: "Tamorlan",
+      license: "CC BY 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/3.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Ensalada_-_Lechuga_(2011).JPG",
+    },
+  },
+  {
+    src: "/images/pratos/abacaxi-na-brasa.jpeg",
+    alt: "Fatia de abacaxi grelhado",
+    width: 403,
+    height: 352,
+    credit: {
+      author: "Zainakil",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Assorted_Indian_Barbecue.jpg",
+    },
+  },
+  {
+    src: "/images/pratos/suco-natural.jpeg",
+    alt: "Copo de suco de laranja ao lado de uma laranja",
+    width: 960,
+    height: 640,
+    credit: {
+      author: "Yuri Samoilov",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Orange_Juice_(13638538444).jpg",
+    },
+  },
 ];
 
 export const ROOM_IMAGES: SiteImage[] = [

@@ -51,8 +51,8 @@ já concluído; os botões de ligar/desligar serviços podem estar desatualizado
 
 - Publicação (Vercel + Neon).
 - Pagamento real, notificações, feriados, turnos após a meia-noite, mais de um usuário.
-- Fotos próprias da casa: as atuais são ilustrativas; arroz biro-biro, pão de alho, vinagrete, salada, abacaxi e suco
-  estão sem foto. Confirmar a licença das fotos originais antes de uso comercial.
+- Fotos próprias da casa: as atuais são ilustrativas e de qualidade desigual. Confirmar a licença das fotos originais
+  antes de uso comercial.
 - Os dados estruturados e o sitemap descrevem o restaurante fictício; não publicar para indexação com dados de demonstração.
 
 ## Decisões tomadas durante a implementação
